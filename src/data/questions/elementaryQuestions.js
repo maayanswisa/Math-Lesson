@@ -1,6 +1,7 @@
 /** שאלות יסודי */
 
 import { G5_ADDITIONS } from './g5Additions.js';
+import { G5_JOURNEY_QUESTIONS } from './g5/index.js';
 
 const BASE_QUESTIONS = [
   {
@@ -29824,7 +29825,7 @@ const BASE_QUESTIONS = [
     "explanation": "כדי ליצור קודקוד תלת-ממדי, סכום הזוויות סביבו (לפחות $3$ פאות) חייב להיות קטן מ-$360°$ — ורק חמישה שילובים של מצולע משוכלל ומספר פאות בקודקוד מקיימים את התנאי הזה."
   }
 ]
-export const ELEMENTARY_QUESTIONS = [...BASE_QUESTIONS, ...G5_ADDITIONS];
+export const ELEMENTARY_QUESTIONS = [...BASE_QUESTIONS, ...G5_ADDITIONS, ...G5_JOURNEY_QUESTIONS];
 
 export function getElementaryQuestionsForTopic(topicId) {
   return ELEMENTARY_QUESTIONS.filter((q) => q.topic_id === topicId);

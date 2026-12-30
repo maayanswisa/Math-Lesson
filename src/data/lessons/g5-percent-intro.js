@@ -1,4 +1,5 @@
 import { c, GREEN, m, VIOLET } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 export default {
   id: 'g5-percent-intro',
@@ -68,7 +69,7 @@ export default {
     {
       id: 'ten',
       emoji: '🏆',
-      title: 'שלב הבוס: הטריק של 10%',
+      title: 'הטריק של 10%',
       blocks: [
         {
           type: 'card',
@@ -94,5 +95,6 @@ export default {
         explain: m`$3\times7=21$`,
       },
     },
+    ...G5_EXTRA['g5-percent-intro'],
   ],
 };

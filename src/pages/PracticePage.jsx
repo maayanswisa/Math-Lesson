@@ -2,22 +2,23 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import QuizCard from '../components/quiz/QuizCard';
 import { getTopicById } from '../data/curriculum';
-import { G8_MONTHS, G8_STATIONS, getStation, neighbours } from '../data/journey/g8';
+import { getStation, getTrack, neighbours, trackOf } from '../data/journey';
 import { getAllQuestionsForTopic } from '../data/questions';
 import { buildReview, LEVELS, levelPool, pickVaried } from '../lib/practice';
 import { logQuizAttempt } from '../lib/progressLog';
 import { seenMap } from '../lib/seenQuestions';
 
-/** תרגול של נושא (/practice/:topicId/:level) או חזרה על חודש / על השנה (/review/:month). */
+/** תרגול של נושא (/practice/:topicId/:level) או חזרה על חודש / על השנה (/review/:grade/:month). */
 export default function PracticePage() {
-  const { topicId, level, month } = useParams();
+  const { topicId, level, month, grade = '8' } = useParams();
+  const track = topicId ? trackOf(topicId) : getTrack(grade);
   const [draw, setDraw] = useState(0);
   const [questions, setQuestions] = useState(null);
   const [failed, setFailed] = useState(false);
 
-  const mo = G8_MONTHS.find((x) => x.id === month && x.stations.length);
+  const mo = track?.months.find((x) => x.id === month && x.stations.length);
   const topic = topicId ? getTopicById(topicId) : null;
-  const valid = month ? month === 'year' || Boolean(mo) : Boolean(getStation(topicId) && LEVELS[level]);
+  const valid = month ? Boolean(track && (month === 'year' || mo)) : Boolean(getStation(topicId) && LEVELS[level]);
 
   useEffect(() => {
     if (!valid) return undefined;
@@ -25,19 +26,19 @@ export default function PracticePage() {
     setQuestions(null);
     setFailed(false);
     const job = month
-      ? buildReview(mo ? mo.stations.map((s) => s.id) : G8_STATIONS.filter((s) => s.month).map((s) => s.id), mo ? 12 : 20, seenMap())
+      ? buildReview(mo ? mo.stations.map((s) => s.id) : track.stations.filter((s) => s.month).map((s) => s.id), mo ? 12 : 20, seenMap())
       : getAllQuestionsForTopic(topicId).then((all) => pickVaried(levelPool(all, level), 10, seenMap()));
     job.then((q) => !off && setQuestions(q)).catch(() => !off && setFailed(true));
     return () => {
       off = true;
     };
-  }, [topicId, level, month, mo, valid, draw]);
+  }, [topicId, level, month, mo, track, valid, draw]);
 
   const again = useCallback(() => setDraw((n) => n + 1), []);
-  if (!valid) return <Navigate to="/grade/8/topics" replace />;
+  if (!valid) return <Navigate to="/" replace />;
 
   const title = month ? (mo ? `חזרה על ${mo.name}` : 'חזרה על כל השנה') : topic.title;
-  const back = month ? '/grade/8/topics' : `/station/${topicId}`;
+  const back = month ? `/grade/${track.grade}/topics` : `/station/${topicId}`;
   const next = topicId ? neighbours(topicId).next : null;
   const link = 'flex min-h-11 items-center justify-center rounded-xl px-5 text-sm font-bold';
 
@@ -73,7 +74,7 @@ export default function PracticePage() {
   return (
     <div className="space-y-6" dir="rtl">
       <div>
-        <Link to={back} className="text-sm text-[var(--color-teal)] hover:underline">← {month ? "לכל הנושאים של כיתה ח'" : `חזרה ל${topic.title}`}</Link>
+        <Link to={back} className="text-sm text-[var(--color-teal)] hover:underline">← {month ? `לכל הנושאים של ${track.name}` : `חזרה ל${topic.title}`}</Link>
         <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl text-[var(--color-ink)]">{title}</h1>
         {!month && (
           <div className="mt-3 flex flex-wrap gap-2">
@@ -94,17 +95,17 @@ export default function PracticePage() {
         <p className="rounded-2xl bg-white/80 p-8 text-center text-[var(--color-slate)]">טוען שאלות…</p>
       ) : (
         <QuizCard
-          key={`${topicId}-${level}-${month}-${draw}`}
+          key={`${topicId}-${level}-${grade}-${month}-${draw}`}
           questions={questions}
           topicExplanation={topic?.explanation ?? null}
           topicKeyFormulas={topic?.keyFormulas ?? null}
-          grade={8}
+          grade={track.grade}
           autoStart
           summaryTitle="סיכום התרגול"
           retryLabel="עוד שאלות חדשות"
           renderAfter={after}
           onRetry={again}
-          onComplete={(r) => logQuizAttempt({ topicId: topicId ?? null, title, grade: 8, score: r.score, correctCount: r.correctCount, total: r.total, custom: Boolean(month) })}
+          onComplete={(r) => logQuizAttempt({ topicId: topicId ?? null, title, grade: track.grade, score: r.score, correctCount: r.correctCount, total: r.total, custom: Boolean(month) })}
         />
       )}
     </div>

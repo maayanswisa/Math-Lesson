@@ -1,4 +1,5 @@
 import { c, GREEN, m, VIOLET } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 export default {
   id: 'g5-fractions-reduce-expand',
@@ -71,7 +72,7 @@ export default {
     {
       id: 'common',
       emoji: '🏆',
-      title: 'שלב הבוס: מכנה משותף',
+      title: 'מכנה משותף',
       blocks: [
         {
           type: 'text',
@@ -101,5 +102,6 @@ export default {
         explain: m`6 — כי $6=2\times3$. $\frac12=\frac36$ ו-$\frac13=\frac26$.`,
       },
     },
+    ...G5_EXTRA['g5-fractions-reduce-expand'],
   ],
 };

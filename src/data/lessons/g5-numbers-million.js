@@ -1,4 +1,5 @@
 import { m } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 export default {
   id: 'g5-numbers-million',
@@ -107,5 +108,6 @@ export default {
         explain: m`לשני מספרים יש 6 ספרות. $120{,}004$ מול $119{,}999$: ב"עשרות אלפים" $2>1$.`,
       },
     },
+    ...G5_EXTRA['g5-numbers-million'],
   ],
 };

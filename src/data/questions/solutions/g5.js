@@ -1,4 +1,5 @@
 /** כיתה 5 — רמזים ופתרון מלא צעד אחר צעד לכל שאלה (לפי מזהה שאלה). */
+import { G5_JOURNEY_SOLUTIONS } from '../g5/index.js';
 import { G5_ADDITIONS_SOLUTIONS } from '../g5AdditionsSolutions.js';
 
 const BASE = {
@@ -5041,4 +5042,4 @@ const BASE = {
  }
 };
 
-export default { ...BASE, ...G5_ADDITIONS_SOLUTIONS };
+export default { ...BASE, ...G5_ADDITIONS_SOLUTIONS, ...G5_JOURNEY_SOLUTIONS };

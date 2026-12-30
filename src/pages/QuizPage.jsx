@@ -8,7 +8,7 @@ import { readJSON, writeJSON } from '../lib/storage.js';
 import { logQuizAttempt } from '../lib/progressLog';
 import { readCustomQuiz } from '../lib/customQuiz.js';
 import { hasLesson } from '../data/lessons';
-import { getStation } from '../data/journey/g8';
+import { getStation } from '../data/journey';
 
 const SIZE_KEY = 'math-lesson-quiz-size-v1';
 

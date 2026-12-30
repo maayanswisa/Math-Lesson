@@ -168,7 +168,7 @@ export default {
     {
       id: 'surface',
       emoji: '🎁',
-      title: 'שלב הבוס: שטח הפנים',
+      title: 'שטח הפנים',
       blocks: [
         {
           type: 'text',

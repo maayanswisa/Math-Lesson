@@ -1,4 +1,5 @@
 import { c, GREEN, m, VIOLET } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 export default {
   id: 'g5-fractions-mul-whole',
@@ -66,7 +67,7 @@ $4\times\frac25=\frac25+\frac25+\frac25+\frac25=\frac85$`,
     {
       id: 'mixed',
       emoji: '🏆',
-      title: 'שלב הבוס: כפל במספר מעורב',
+      title: 'כפל במספר מעורב',
       blocks: [
         {
           type: 'steps',
@@ -87,5 +88,6 @@ $4\times\frac25=\frac25+\frac25+\frac25+\frac25=\frac85$`,
         explain: m`$2\times\frac43=\frac83=2\frac23$`,
       },
     },
+    ...G5_EXTRA['g5-fractions-mul-whole'],
   ],
 };

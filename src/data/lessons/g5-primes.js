@@ -1,4 +1,5 @@
 import { m } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 export default {
   id: 'g5-primes',
@@ -93,5 +94,6 @@ export default {
         explain: m`$2\times3\times5=30$ — 6, 15 ו-10 אינם ראשוניים.`,
       },
     },
+    ...G5_EXTRA['g5-primes'],
   ],
 };

@@ -1,4 +1,5 @@
 import { m } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 export default {
   id: 'g5-fractions-compare',
@@ -70,7 +71,7 @@ $\frac18<\frac16$ — ל-$\frac78$ חסר **פחות**, ולכן $\frac78>\frac5
     {
       id: 'common-denominator',
       emoji: '🏆',
-      title: 'שלב הבוס: מכנה משותף',
+      title: 'מכנה משותף',
       blocks: [
         {
           type: 'text',
@@ -95,5 +96,6 @@ $\frac18<\frac16$ — ל-$\frac78$ חסר **פחות**, ולכן $\frac78>\frac5
         explain: m`$\frac34=\frac9{12}$, $\frac56=\frac{10}{12}$. לכן $\frac56$ גדול יותר.`,
       },
     },
+    ...G5_EXTRA['g5-fractions-compare'],
   ],
 };

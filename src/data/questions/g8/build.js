@@ -1,5 +1,5 @@
 /**
- * בונה שאלות לכיתה ח' מתבניות: כל תבנית (kind) היא סוג שאלה, עם כמה סטים של מספרים.
+ * בונה שאלות מתבניות (כיתות ה' וח'): כל תבנית (kind) היא סוג שאלה, עם כמה סטים של מספרים.
  * התשובה מחושבת מהמספרים, ולכן השאלה, התשובה והפתרון תמיד תואמים.
  *
  * k(kind, difficulty, params, fn) — fn מחזירה { q, a, w, h, s, u }:
@@ -14,7 +14,7 @@ export const num = (n) => {
   return `${r < 0 ? '-' : ''}${grouped}${dec ? `.${dec}` : ''}`;
 };
 const show = (v, u) => (typeof v === 'number' ? `$${num(v)}$${u ? (u === '%' || u === '°' ? '' : ` ${u}`) : ''}` : v);
-const ONE = { שעות: 'שעה אחת', ימים: 'יום אחד', כוסות: 'כוס אחת' };
+const ONE = { שעות: 'שעה אחת', ימים: 'יום אחד', כוסות: 'כוס אחת', ילדים: 'ילד אחד', שקיות: 'שקית אחת' };
 const withUnit = (v, u) => {
   if (typeof v !== 'number') return v;
   if (v === 1 && ONE[u]) return ONE[u];
@@ -91,7 +91,7 @@ export function topicBuilder(topicId, short) {
   const k = (kind, difficulty, params, fn) => {
     params.forEach((p, i) => {
       const { q, a, w = [], h, s, u } = fn(...(Array.isArray(p) ? p : [p]));
-      const id = `q-g8j-${short}-${kind}-${i + 1}`;
+      const id = `q-${topicId.split('-')[0]}j-${short}-${kind}-${i + 1}`;
       const steps = Array.isArray(s) ? s : [s];
       questions.push({ id, topic_id: topicId, kind: `${short}-${kind}`, difficulty, type: 'mcq', question_text: q, options: distractors(a, w, u), correct_index: 0, explanation: steps.join('\n\n') });
       solutions[id] = { hints: [h], steps };

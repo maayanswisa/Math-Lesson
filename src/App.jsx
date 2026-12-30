@@ -24,7 +24,7 @@ const CalculatorTipsPage = lazy(() => import('./pages/CalculatorTipsPage'));
 const CheatSheetPage = lazy(() => import('./pages/CheatSheetPage'));
 const FunctionExplorerPage = lazy(() => import('./pages/FunctionExplorerPage'));
 
-/** בגרסת ניסיון (VITE_PREVIEW) האתר לא יושב בשורש של כתובת, ולכן הניווט נשמר בזיכרון ומתחיל בכיתה ח'. */
+/** בגרסת ניסיון (VITE_PREVIEW) האתר לא יושב בשורש של כתובת, ולכן הניווט נשמר בזיכרון ומתחיל בכיתה ה'. */
 const PREVIEW = Boolean(import.meta.env.VITE_PREVIEW);
 const Router = PREVIEW ? MemoryRouter : BrowserRouter;
 
@@ -49,7 +49,7 @@ function PageLoading() {
 export default function App() {
   return (
     <GameProvider>
-      <Router {...(PREVIEW ? { initialEntries: ['/grade/8/topics'] } : {})}>
+      <Router {...(PREVIEW ? { initialEntries: ['/grade/5/topics'] } : {})}>
         <ScrollToTop />
         <div className="flex min-h-screen flex-col">
           <header
@@ -122,6 +122,7 @@ export default function App() {
                 <Route path="/station/:topicId" element={<StationPage />} />
                 <Route path="/practice/:topicId/:level" element={<PracticePage />} />
                 <Route path="/review/:month" element={<PracticePage />} />
+                <Route path="/review/:grade/:month" element={<PracticePage />} />
                 <Route path="/learn/:topicId" element={<LessonPage />} />
                 <Route path="/grade/:grade/worksheets" element={<WorksheetsPage />} />
                 <Route path="/grade/:grade/units/:units/worksheets" element={<WorksheetsPage />} />

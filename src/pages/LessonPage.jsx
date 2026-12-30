@@ -4,7 +4,7 @@ import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { useGame } from '../context/GameContext';
 import { getTopicById, GRADE_LABELS } from '../data/curriculum';
 import { loadLesson } from '../data/lessons';
-import { getStation } from '../data/journey/g8';
+import { getStation } from '../data/journey';
 import { XP_CORRECT } from '../lib/gameConfig';
 import { fireBigConfetti, fireConfetti } from '../lib/feedback';
 import { readLessonProgress, writeLessonProgress } from '../lib/lesson';

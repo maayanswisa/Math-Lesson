@@ -105,7 +105,7 @@ export default {
     {
       id: 'boss',
       emoji: '🏆',
-      title: 'שלב הבוס: מהממוצע לסכום',
+      title: 'מהממוצע לסכום',
       blocks: [
         {
           type: 'card',

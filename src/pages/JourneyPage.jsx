@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { getTopicById } from '../data/curriculum';
-import { G8_EXTRA, G8_MONTHS } from '../data/journey/g8';
 import { accentFor } from '../lib/palette';
 
 function StationLink({ s, accent }) {
@@ -25,8 +24,9 @@ function StationLink({ s, accent }) {
   );
 }
 
-/** כיתה ח': כל השנה על דף אחד, לפי החודשים של משרד החינוך. */
-export default function JourneyPage() {
+/** כל השנה על דף אחד, לפי החודשים של משרד החינוך. */
+export default function JourneyPage({ track }) {
+  const g = track.grade;
   const now = new Date().getMonth() + 1;
   const jump = (id) => document.getElementById(`month-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -34,7 +34,7 @@ export default function JourneyPage() {
     <div className="space-y-8" dir="rtl">
       <div>
         <Link to="/" className="text-sm text-[var(--color-teal)] hover:underline">← לכל הכיתות</Link>
-        <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl text-[var(--color-ink)] sm:text-4xl">מתמטיקה לכיתה ח'</h1>
+        <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl text-[var(--color-ink)] sm:text-4xl">מתמטיקה ל{track.name}</h1>
         <p className="mt-2 max-w-2xl text-[var(--color-slate)]">
           כל נושאי השנה, לפי הסדר שבו לומדים אותם בבית הספר. בוחרים נושא ומתחילים: הנפשה קצרה, הסבר, דוגמאות פתורות ותרגול.
         </p>
@@ -42,7 +42,7 @@ export default function JourneyPage() {
 
       <nav aria-label="מעבר לחודש" className="sticky top-0 z-20 -mx-4 overflow-x-auto bg-[var(--color-paper)]/95 px-4 py-2 backdrop-blur-sm">
         <div className="flex w-max gap-2">
-          {G8_MONTHS.map((mo) => (
+          {track.months.map((mo) => (
             <button
               key={mo.id}
               type="button"
@@ -56,7 +56,7 @@ export default function JourneyPage() {
       </nav>
 
       <div className="space-y-8 sm:space-y-10">
-        {G8_MONTHS.map((mo, i) => {
+        {track.months.map((mo, i) => {
           const accent = accentFor(i);
           return (
             <section key={mo.id} id={`month-${mo.id}`} className="scroll-mt-20" aria-labelledby={`h-${mo.id}`}>
@@ -64,11 +64,22 @@ export default function JourneyPage() {
                 <h2 id={`h-${mo.id}`} className="font-[family-name:var(--font-display)] text-2xl text-[var(--color-ink)]">{mo.name}</h2>
                 {mo.num === now && <span className="rounded-full bg-[var(--color-teal)] px-3 py-1 text-xs font-bold text-white">עכשיו בכיתה</span>}
               </div>
+              {mo.more && (
+                <p className="mb-3 text-sm text-[var(--color-slate)]">
+                  ממשיכים החודש:{' '}
+                  {mo.more.map((id, k) => (
+                    <span key={id}>
+                      {k > 0 && ' · '}
+                      <Link to={`/station/${id}`} className="inline-block py-1 font-semibold text-[var(--color-teal)] underline-offset-4 hover:underline">{getTopicById(id).title}</Link>
+                    </span>
+                  ))}
+                </p>
+              )}
               <ul className="grid gap-2 sm:gap-3 md:grid-cols-2">
                 {mo.stations.map((s) => <StationLink key={s.id} s={s} accent={accent} />)}
                 <li>
                   <Link
-                    to={`/review/${mo.stations.length ? mo.id : 'year'}`}
+                    to={`/review/${g}/${mo.stations.length ? mo.id : 'year'}`}
                     className="flex h-full items-center gap-4 rounded-2xl border-2 border-dashed p-3 sm:min-h-20 sm:p-4 transition hover:bg-white"
                     style={{ borderColor: accent.solid }}
                   >
@@ -85,24 +96,24 @@ export default function JourneyPage() {
         })}
 
         <section aria-labelledby="h-extra">
-          <h2 id="h-extra" className="font-[family-name:var(--font-display)] text-2xl text-[var(--color-ink)]">העשרה והכנה לכיתה ט'</h2>
+          <h2 id="h-extra" className="font-[family-name:var(--font-display)] text-2xl text-[var(--color-ink)]">{track.extraTitle}</h2>
           <ul className="mt-3 grid gap-2 sm:gap-3 md:grid-cols-2">
-            {G8_EXTRA.map((s) => <StationLink key={s.id} s={s} accent={accentFor(1)} />)}
+            {track.extra.map((s) => <StationLink key={s.id} s={s} accent={accentFor(1)} />)}
           </ul>
         </section>
 
         <section aria-labelledby="h-print" className="rounded-2xl bg-white/80 p-5 ring-1 ring-black/5">
           <h2 id="h-print" className="font-bold text-[var(--color-ink)]">להדפסה ולסיכום</h2>
           <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-[var(--color-teal)]">
-            <Link className="py-2 font-semibold underline-offset-4 hover:underline" to="/grade/8/worksheets">דפי עבודה ומבדקים</Link>
-            {!import.meta.env.VITE_PREVIEW && <Link className="py-2 font-semibold underline-offset-4 hover:underline" to="/grade/8/print-sheets">דפי תרגילים להדפסה</Link>}
-            <Link className="py-2 font-semibold underline-offset-4 hover:underline" to="/formulas/8">דף נוסחאות</Link>
+            <Link className="py-2 font-semibold underline-offset-4 hover:underline" to={`/grade/${g}/worksheets`}>דפי עבודה ומבדקים</Link>
+            {!import.meta.env.VITE_PREVIEW && <Link className="py-2 font-semibold underline-offset-4 hover:underline" to={`/grade/${g}/print-sheets`}>דפי תרגילים להדפסה</Link>}
+            {track.formulas && <Link className="py-2 font-semibold underline-offset-4 hover:underline" to={`/formulas/${g}`}>דף נוסחאות</Link>}
           </div>
         </section>
         <p className="text-sm text-[var(--color-slate)]">
           הסדר לפי{' '}
-          <a className="underline" href="https://meyda.education.gov.il/files/Pop/0files/matmatika/Chativat-Beynayim/tashpaz/prisa_8.pdf" target="_blank" rel="noreferrer">
-            פריסת ההוראה של משרד החינוך לתשפ"ז
+          <a className="underline" href={track.source.url} target="_blank" rel="noreferrer">
+            {track.source.label}
           </a>
           . בכל בית ספר הקצב יכול להיות קצת אחר.
         </p>

@@ -1,4 +1,5 @@
 import { m } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 const COLUMN = `<div class='diagram-box'><svg viewBox='0 0 160 110' width='160' xmlns='http://www.w3.org/2000/svg' style='direction:ltr'><g font-family='monospace' font-size='24' fill='#1a2b3c'><text x='30' y='32'> 3</text><text x='30' y='64'>+1</text></g><g font-family='monospace' font-size='24' fill='#1a2b3c'><text x='74' y='32'>40</text><text x='74' y='64'>25</text></g><g font-family='monospace' font-size='24' fill='#c45c48' font-weight='700'><text x='60' y='32'>.</text><text x='60' y='64'>.</text><text x='60' y='100'>.</text></g><line x1='20' y1='74' x2='120' y2='74' stroke='#0d6e6e' stroke-width='2'/><g font-family='monospace' font-size='24' fill='#2d7a4f' font-weight='700'><text x='44' y='100'>4</text><text x='74' y='100'>65</text></g><line x1='67' y1='6' x2='67' y2='106' stroke='#c45c48' stroke-width='1' stroke-dasharray='3 3'/></svg></div>`;
 
@@ -65,7 +66,7 @@ $3.46\approx3.5$ (כי 6 ≥ 5) · $3.42\approx3.4$ (כי 2 < 5)`,
     {
       id: 'to-fraction',
       emoji: '🔄',
-      title: 'שלב הבוס: לשבר פשוט',
+      title: 'לשבר פשוט',
       blocks: [
         {
           type: 'text',
@@ -83,5 +84,6 @@ $0.35$ = "35 **מאיות**" = $\frac{35}{100}$, ואחרי צמצום ב-5: $\f
         explain: m`$\frac{25}{100}=\frac14$`,
       },
     },
+    ...G5_EXTRA['g5-decimals-ops'],
   ],
 };

@@ -58,13 +58,3 @@ export const G8_EXTRA = [
   { id: 'g8-algebra-technique', emoji: '🧰' },
   { id: 'g8-factoring', emoji: '✂️' },
 ];
-
-export const G8_STATIONS = [...G8_MONTHS.flatMap((mo) => mo.stations.map((s) => ({ ...s, month: mo }))), ...G8_EXTRA];
-
-export const getStation = (topicId) => G8_STATIONS.find((s) => s.id === topicId) ?? null;
-
-/** הנושא הקודם והבא במסלול. */
-export function neighbours(topicId) {
-  const i = G8_STATIONS.findIndex((s) => s.id === topicId);
-  return { prev: G8_STATIONS[i - 1] ?? null, next: i >= 0 ? G8_STATIONS[i + 1] ?? null : null };
-}

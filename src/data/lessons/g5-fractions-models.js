@@ -1,4 +1,5 @@
 import { m } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 // ישר מספרים 0–3 עם רבעים, ונקודה ב-7/4
 const LINE_SVG = `<div class='diagram-box'><svg viewBox='0 0 320 70' width='320' xmlns='http://www.w3.org/2000/svg' style='direction:ltr'><line x1='20' y1='35' x2='300' y2='35' stroke='#1a2b3c' stroke-width='2'/>${Array.from({ length: 13 }, (_, i) => {
@@ -90,5 +91,6 @@ ${LINE_SVG}`,
         explain: m`$2=\frac84$ ו-$3=\frac{12}4$, ו-11 בין 8 ל-12.`,
       },
     },
+    ...G5_EXTRA['g5-fractions-models'],
   ],
 };

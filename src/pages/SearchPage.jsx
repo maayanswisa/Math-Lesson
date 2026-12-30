@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { GRADE_LABELS } from '../data/curriculum';
-import { getStation } from '../data/journey/g8';
+import { getStation } from '../data/journey';
 import { hasLesson } from '../data/lessons';
 import { searchTopics, topicPlace } from '../lib/search';
 import { accentFor } from '../lib/palette';

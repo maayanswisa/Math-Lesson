@@ -82,6 +82,9 @@ const LOADERS = {
   'g4-data-pictograph-pie': () => import('./g4-data-pictograph-pie.js'),
   'g4-median-average': () => import('./g4-median-average.js'),
   // כיתה ה׳
+  'g5-angles-polygons': () => import('./g5-angles-polygons.js'),
+  'g5-long-division': () => import('./g5-long-division.js'),
+  'g5-patterns': () => import('./g5-patterns.js'),
   'g5-numbers-million': () => import('./g5-numbers-million.js'),
   'g5-mul-div-adv': () => import('./g5-mul-div-adv.js'),
   'g5-word-problems': () => import('./g5-word-problems.js'),

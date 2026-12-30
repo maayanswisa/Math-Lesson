@@ -65,7 +65,7 @@ export default {
     {
       id: 'outside',
       emoji: '🏆',
-      title: 'שלב הבוס: גובה בחוץ',
+      title: 'גובה בחוץ',
       blocks: [
         {
           type: 'text',

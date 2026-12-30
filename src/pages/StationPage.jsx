@@ -4,7 +4,7 @@ import Explainer from '../components/journey/Explainer';
 import WorkedExamples from '../components/journey/WorkedExamples';
 import MathRenderer from '../components/ui/MathRenderer';
 import { getTopicById } from '../data/curriculum';
-import { getStation, neighbours } from '../data/journey/g8';
+import { getStation, neighbours, trackOf } from '../data/journey';
 import { loadLesson } from '../data/lessons';
 import { getAllQuestionsForTopic } from '../data/questions';
 import { hasCheatSheet } from '../data/cheatsheets';
@@ -45,15 +45,16 @@ export default function StationPage() {
     };
   }, [topicId]);
 
-  if (!station || !topic) return <Navigate to="/grade/8/topics" replace />;
+  if (!station || !topic) return <Navigate to="/" replace />;
   const { prev, next } = neighbours(topicId);
+  const track = trackOf(topicId);
   const examples = workedExamples(questions);
   const need = (station.need ?? []).map(getTopicById).filter(Boolean);
 
   return (
     <div className="mx-auto w-full max-w-2xl space-y-10" dir="rtl">
       <header>
-        <Link to="/grade/8/topics" className="text-sm text-[var(--color-teal)] hover:underline">← לכל הנושאים של כיתה ח'</Link>
+        <Link to={`/grade/${track.grade}/topics`} className="text-sm text-[var(--color-teal)] hover:underline">← לכל הנושאים של {track.name}</Link>
         <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl text-[var(--color-ink)] sm:text-4xl">
           <span aria-hidden="true">{station.emoji} </span>{topic.title}
         </h1>
