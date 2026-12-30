@@ -205,10 +205,16 @@ export default function QuizCard({
   onComplete,
   /** Parent redraws questions (topic bank); omit for custom quizzes. */
   onRetry,
+  /** מתחילים ישר בשאלה הראשונה, בלי מסך פתיחה. */
+  autoStart = false,
+  summaryTitle = 'סיכום המבחן',
+  retryLabel = 'נסו שוב',
+  /** ({ score, answers }) => תוכן נוסף מתחת לציון (למשל: מה עושים עכשיו). */
+  renderAfter = null,
 }) {
   const { muted, recordAnswer, recordQuizComplete } = useGame();
   const [mode, setMode] = useState('normal');
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(autoStart);
   const [activeQuestions, setActiveQuestions] = useState(questions);
   const total = activeQuestions.length;
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -431,7 +437,7 @@ export default function QuizCard({
     setSecondsLeft(SPEED_RUN_SECONDS);
     setTimedOut(false);
     setShowPromo(false);
-    setStarted(false);
+    setStarted(autoStart);
   }
 
   function start(selectedMode) {
@@ -491,7 +497,7 @@ export default function QuizCard({
       <div className="mx-auto w-full max-w-3xl space-y-6" dir="rtl">
         {showPromo && <StudyMorePopup onClose={() => setShowPromo(false)} />}
         <section className="rounded-2xl bg-white/90 p-8 text-center shadow-sm ring-1 ring-black/5">
-          <p className="text-sm font-medium tracking-wide text-[var(--color-teal)]">סיכום המבחן</p>
+          <p className="text-sm font-medium tracking-wide text-[var(--color-teal)]">{summaryTitle}</p>
           {timedOut && (
             <p className="mt-3 text-lg font-semibold text-[var(--color-coral-dark)]">הזמן הסתיים</p>
           )}
@@ -507,8 +513,9 @@ export default function QuizCard({
             <div className="h-full rounded-full bg-[var(--color-teal)] transition-all duration-700" style={{ width: `${summary.score}%` }} />
           </div>
           <button type="button" onClick={restart} className="mt-8 rounded-xl bg-[var(--color-teal)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-teal-dark)]">
-            נסו שוב
+            {retryLabel}
           </button>
+          {renderAfter && <div className="mt-5">{renderAfter({ score: summary.score, answers })}</div>}
         </section>
         <section className="space-y-4">
           <h3 className="px-1 text-lg font-semibold text-[var(--color-ink)]">פירוט תשובות</h3>

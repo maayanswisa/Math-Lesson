@@ -1,6 +1,7 @@
 /** שאלות חט"ב */
 
 import { G8_CYLINDER_CONE } from './g8CylinderCone.js';
+import { G8_JOURNEY_QUESTIONS } from './g8/index.js';
 
 const BASE_QUESTIONS = [
   {
@@ -3559,21 +3560,6 @@ const BASE_QUESTIONS = [
     "explanation": "אחוז הוא חלק מ-$100$: $12\\%=\\frac{12}{100}$. לכן $12\\%$ מ-$100$ הוא $\\frac{12}{100}\\times 100=12$."
   },
   {
-    "id": "q-q-g8-percent-17",
-    "topic_id": "g8-percent",
-    "difficulty": 3,
-    "type": "mcq",
-    "question_text": "מהו $20\\%$ מ-$150$?",
-    "options": [
-      "$30$",
-      "$300$",
-      "$20$",
-      "$120$"
-    ],
-    "correct_index": 0,
-    "explanation": "אחוז הוא חלק מ-$100$: $20\\%=\\frac{20}{100}$. לכן $20\\%$ מ-$150$ הוא $\\frac{20}{100}\\times 150=30$."
-  },
-  {
     "id": "q-g8-stat-1",
     "topic_id": "g8-stats-prob",
     "difficulty": 2,
@@ -3893,7 +3879,7 @@ const BASE_QUESTIONS = [
     "topic_id": "g8-congruence",
     "difficulty": 2,
     "type": "mcq",
-    "question_text": "מה פירוש משפט החפיפה ז.צ.ז (ASA)?",
+    "question_text": "מה פירוש משפט החפיפה ז.צ.ז?",
     "options": [
       "זווית-צלע-זווית",
       "צלע-זווית-צלע",
@@ -3901,7 +3887,7 @@ const BASE_QUESTIONS = [
       "יתר-ניצב"
     ],
     "correct_index": 0,
-    "explanation": "A — Angle (זווית), S — Side (צלע). ASA: זווית, הצלע שביניהן, וזווית — **זווית-צלע-זווית**."
+    "explanation": "ז היא זווית, צ היא צלע. ז.צ.ז: זווית, הצלע שביניהן, וזווית — **זווית-צלע-זווית**."
   },
   {
     "id": "q-q-g8-congruence-2",
@@ -3910,35 +3896,20 @@ const BASE_QUESTIONS = [
     "type": "mcq",
     "question_text": "איזה מהבאים אינו קריטריון תקין להוכחת חפיפה?",
     "options": [
-      "SSS",
-      "SAS",
-      "ASA",
-      "AAA"
+      "צ.צ.צ",
+      "צ.ז.צ",
+      "ז.צ.ז",
+      "ז.ז.ז"
     ],
     "correct_index": 3,
-    "explanation": "AAA (זווית-זווית-זווית) אינו קריטריון חפיפה — התאמת זוויות בלבד מוכיחה דמיון ולא חפיפה. שאר האפשרויות (SSS/SAS/ASA) הן קריטריוני חפיפה תקינים."
-  },
-  {
-    "id": "q-q-g8-congruence-3",
-    "topic_id": "g8-congruence",
-    "difficulty": 2,
-    "type": "mcq",
-    "question_text": "איזה מהבאים אינו קריטריון תקין להוכחת חפיפה?",
-    "options": [
-      "AAA",
-      "ASA",
-      "SAS",
-      "SSS"
-    ],
-    "correct_index": 0,
-    "explanation": "AAA (זווית-זווית-זווית) אינו קריטריון חפיפה — התאמת זוויות בלבד מוכיחה דמיון ולא חפיפה. שאר האפשרויות (SSS/SAS/ASA) הן קריטריוני חפיפה תקינים."
+    "explanation": "ז.ז.ז (זווית-זווית-זווית) אינו קריטריון חפיפה — התאמת זוויות בלבד מוכיחה דמיון ולא חפיפה. שאר האפשרויות (צ.צ.צ/צ.ז.צ/ז.צ.ז) הן קריטריוני חפיפה תקינים."
   },
   {
     "id": "q-q-g8-congruence-4",
     "topic_id": "g8-congruence",
     "difficulty": 2,
     "type": "mcq",
-    "question_text": "מה פירוש משפט החפיפה צ.צ.צ (SSS)?",
+    "question_text": "מה פירוש משפט החפיפה צ.צ.צ?",
     "options": [
       "שלוש צלעות שוות בהתאמה",
       "שלוש זוויות שוות בהתאמה",
@@ -3946,37 +3917,7 @@ const BASE_QUESTIONS = [
       "שתי צלעות והזווית שביניהן"
     ],
     "correct_index": 0,
-    "explanation": "S — Side (צלע). SSS — שלוש צלעות שוות בהתאמה."
-  },
-  {
-    "id": "q-q-g8-congruence-5",
-    "topic_id": "g8-congruence",
-    "difficulty": 3,
-    "type": "mcq",
-    "question_text": "איזה מהבאים אינו קריטריון תקין להוכחת חפיפה?",
-    "options": [
-      "SAS",
-      "SSS",
-      "ASA",
-      "AAA"
-    ],
-    "correct_index": 3,
-    "explanation": "AAA (זווית-זווית-זווית) אינו קריטריון חפיפה — התאמת זוויות בלבד מוכיחה דמיון ולא חפיפה. שאר האפשרויות (SSS/SAS/ASA) הן קריטריוני חפיפה תקינים."
-  },
-  {
-    "id": "q-q-g8-congruence-6",
-    "topic_id": "g8-congruence",
-    "difficulty": 2,
-    "type": "mcq",
-    "question_text": "איזה מהבאים אינו קריטריון תקין להוכחת חפיפה?",
-    "options": [
-      "SSS",
-      "AAA",
-      "SAS",
-      "ASA"
-    ],
-    "correct_index": 1,
-    "explanation": "AAA (זווית-זווית-זווית) אינו קריטריון חפיפה — התאמת זוויות בלבד מוכיחה דמיון ולא חפיפה. שאר האפשרויות (SSS/SAS/ASA) הן קריטריוני חפיפה תקינים."
+    "explanation": "צ היא צלע. צ.צ.צ — שלוש צלעות שוות בהתאמה."
   },
   {
     "id": "q-q-g8-congruence-7",
@@ -3992,36 +3933,6 @@ const BASE_QUESTIONS = [
     ],
     "correct_index": 0,
     "explanation": "שלוש צלעות שוות בהתאמה — משפט צ.צ.צ. לכן המשולשים חופפים."
-  },
-  {
-    "id": "q-q-g8-congruence-8",
-    "topic_id": "g8-congruence",
-    "difficulty": 3,
-    "type": "mcq",
-    "question_text": "איזה מהבאים אינו קריטריון תקין להוכחת חפיפה?",
-    "options": [
-      "AAA",
-      "SSS",
-      "ASA",
-      "SAS"
-    ],
-    "correct_index": 0,
-    "explanation": "AAA (זווית-זווית-זווית) אינו קריטריון חפיפה — התאמת זוויות בלבד מוכיחה דמיון ולא חפיפה. שאר האפשרויות (SSS/SAS/ASA) הן קריטריוני חפיפה תקינים."
-  },
-  {
-    "id": "q-q-g8-congruence-9",
-    "topic_id": "g8-congruence",
-    "difficulty": 3,
-    "type": "mcq",
-    "question_text": "איזה מהבאים אינו קריטריון תקין להוכחת חפיפה?",
-    "options": [
-      "SAS",
-      "ASA",
-      "AAA",
-      "SSS"
-    ],
-    "correct_index": 2,
-    "explanation": "AAA (זווית-זווית-זווית) אינו קריטריון חפיפה — התאמת זוויות בלבד מוכיחה דמיון ולא חפיפה. שאר האפשרויות (SSS/SAS/ASA) הן קריטריוני חפיפה תקינים."
   },
   {
     "id": "q-q-g8-congruence-10",
@@ -4043,7 +3954,7 @@ const BASE_QUESTIONS = [
     "topic_id": "g8-congruence",
     "difficulty": 3,
     "type": "mcq",
-    "question_text": "האם שוויון שלוש הזוויות (AAA) מספיק כדי להוכיח שמשולשים חופפים?",
+    "question_text": "האם שוויון שלוש הזוויות (ז.ז.ז) מספיק כדי להוכיח שמשולשים חופפים?",
     "options": [
       "לא — הוא מוכיח רק דמיון",
       "כן, תמיד",
@@ -4051,44 +3962,14 @@ const BASE_QUESTIONS = [
       "כן, אם הזוויות חדות"
     ],
     "correct_index": 0,
-    "explanation": "משולש קטן ומשולש גדול יכולים להיות עם אותן זוויות. לכן AAA מוכיח רק **דמיון**, לא חפיפה."
-  },
-  {
-    "id": "q-q-g8-congruence-12",
-    "topic_id": "g8-congruence",
-    "difficulty": 2,
-    "type": "mcq",
-    "question_text": "איזה מהבאים אינו קריטריון תקין להוכחת חפיפה?",
-    "options": [
-      "AAA",
-      "SAS",
-      "ASA",
-      "SSS"
-    ],
-    "correct_index": 0,
-    "explanation": "AAA (זווית-זווית-זווית) אינו קריטריון חפיפה — התאמת זוויות בלבד מוכיחה דמיון ולא חפיפה. שאר האפשרויות (SSS/SAS/ASA) הן קריטריוני חפיפה תקינים."
-  },
-  {
-    "id": "q-q-g8-congruence-13",
-    "topic_id": "g8-congruence",
-    "difficulty": 3,
-    "type": "mcq",
-    "question_text": "איזה מהבאים אינו קריטריון תקין להוכחת חפיפה?",
-    "options": [
-      "ASA",
-      "SAS",
-      "SSS",
-      "AAA"
-    ],
-    "correct_index": 3,
-    "explanation": "AAA (זווית-זווית-זווית) אינו קריטריון חפיפה — התאמת זוויות בלבד מוכיחה דמיון ולא חפיפה. שאר האפשרויות (SSS/SAS/ASA) הן קריטריוני חפיפה תקינים."
+    "explanation": "משולש קטן ומשולש גדול יכולים להיות עם אותן זוויות. לכן ז.ז.ז מוכיח רק **דמיון**, לא חפיפה."
   },
   {
     "id": "q-q-g8-congruence-14",
     "topic_id": "g8-congruence",
     "difficulty": 2,
     "type": "mcq",
-    "question_text": "מה פירוש משפט החפיפה צ.ז.צ (SAS)?",
+    "question_text": "מה פירוש משפט החפיפה צ.ז.צ?",
     "options": [
       "צלע-זווית-צלע (הזווית שבין שתי הצלעות)",
       "זווית-צלע-זווית",
@@ -4096,7 +3977,7 @@ const BASE_QUESTIONS = [
       "שלוש זוויות"
     ],
     "correct_index": 0,
-    "explanation": "SAS — שתי צלעות והזווית **שביניהן**. צלע-זווית-צלע."
+    "explanation": "צ.ז.צ — שתי צלעות והזווית **שביניהן**. צלע-זווית-צלע."
   },
   {
     "id": "q-q-g8-congruence-15",
@@ -4114,56 +3995,11 @@ const BASE_QUESTIONS = [
     "explanation": "חופפים — אפשר להניח אחד על השני והם מתכסים בדיוק. כל הצלעות וכל הזוויות המתאימות שוות."
   },
   {
-    "id": "q-q-g8-congruence-16",
-    "topic_id": "g8-congruence",
-    "difficulty": 3,
-    "type": "mcq",
-    "question_text": "איזה מהבאים אינו קריטריון תקין להוכחת חפיפה?",
-    "options": [
-      "SSS",
-      "AAA",
-      "SAS",
-      "ASA"
-    ],
-    "correct_index": 1,
-    "explanation": "AAA (זווית-זווית-זווית) אינו קריטריון חפיפה — התאמת זוויות בלבד מוכיחה דמיון ולא חפיפה. שאר האפשרויות (SSS/SAS/ASA) הן קריטריוני חפיפה תקינים."
-  },
-  {
-    "id": "q-q-g8-congruence-17",
-    "topic_id": "g8-congruence",
-    "difficulty": 3,
-    "type": "mcq",
-    "question_text": "איזה מהבאים אינו קריטריון תקין להוכחת חפיפה?",
-    "options": [
-      "AAA",
-      "ASA",
-      "SAS",
-      "SSS"
-    ],
-    "correct_index": 0,
-    "explanation": "AAA (זווית-זווית-זווית) אינו קריטריון חפיפה — התאמת זוויות בלבד מוכיחה דמיון ולא חפיפה. שאר האפשרויות (SSS/SAS/ASA) הן קריטריוני חפיפה תקינים."
-  },
-  {
-    "id": "q-q-g8-congruence-18",
-    "topic_id": "g8-congruence",
-    "difficulty": 2,
-    "type": "mcq",
-    "question_text": "איזה מהבאים אינו קריטריון תקין להוכחת חפיפה?",
-    "options": [
-      "SAS",
-      "AAA",
-      "ASA",
-      "SSS"
-    ],
-    "correct_index": 1,
-    "explanation": "AAA (זווית-זווית-זווית) אינו קריטריון חפיפה — התאמת זוויות בלבד מוכיחה דמיון ולא חפיפה. שאר האפשרויות (SSS/SAS/ASA) הן קריטריוני חפיפה תקינים."
-  },
-  {
     "id": "q-q-g8-congruence-19",
     "topic_id": "g8-congruence",
     "difficulty": 2,
     "type": "mcq",
-    "question_text": "לאילו משולשים מתאים משפט החפיפה יתר-ניצב (HL)?",
+    "question_text": "לאילו משולשים מתאים משפט החפיפה יתר-ניצב?",
     "options": [
       "רק למשולשים ישרי-זווית",
       "לכל משולש",
@@ -4171,7 +4007,7 @@ const BASE_QUESTIONS = [
       "רק למשולשים קהי-זווית"
     ],
     "correct_index": 0,
-    "explanation": "יתר וניצב קיימים רק במשולש ישר-זווית. לכן HL מתאים רק למשולשים **ישרי-זווית**."
+    "explanation": "יתר וניצב קיימים רק במשולש ישר-זווית. לכן המשפט מתאים רק למשולשים **ישרי-זווית**."
   },
   {
     "id": "q-g8-sim-1",
@@ -9260,7 +9096,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-inequality-1",
-    "topic_id": "g8-linear-fn",
+    "topic_id": "g8-linear-inequalities",
     "difficulty": 3,
     "type": "mcq",
     "question_text": "פתרו את האי-שוויון: $x+3>7$",
@@ -9275,7 +9111,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-inequality-2",
-    "topic_id": "g8-linear-fn",
+    "topic_id": "g8-linear-inequalities",
     "difficulty": 3,
     "type": "mcq",
     "question_text": "פתרו את האי-שוויון: $2x\\leq 10$",
@@ -9290,7 +9126,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-inequality-3",
-    "topic_id": "g8-linear-fn",
+    "topic_id": "g8-linear-inequalities",
     "difficulty": 2,
     "type": "mcq",
     "question_text": "פתרו את האי-שוויון: $x-5<0$",
@@ -9305,7 +9141,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-inequality-4",
-    "topic_id": "g8-linear-fn",
+    "topic_id": "g8-linear-inequalities",
     "difficulty": 3,
     "type": "mcq",
     "question_text": "פתרו את האי-שוויון: $-2x>8$",
@@ -9320,7 +9156,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-inequality-5",
-    "topic_id": "g8-linear-fn",
+    "topic_id": "g8-linear-inequalities",
     "difficulty": 4,
     "type": "mcq",
     "question_text": "פתרו את האי-שוויון: $3x+1\\geq 10$",
@@ -9335,7 +9171,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-inequality-6",
-    "topic_id": "g8-linear-fn",
+    "topic_id": "g8-linear-inequalities",
     "difficulty": 2,
     "type": "mcq",
     "question_text": "איזה מהמספרים הבאים מקיים את האי-שוויון $x<5$?",
@@ -9350,7 +9186,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-inequality-7",
-    "topic_id": "g8-linear-fn",
+    "topic_id": "g8-linear-inequalities",
     "difficulty": 3,
     "type": "mcq",
     "question_text": "פתרו את האי-שוויון: $\\frac{x}{2}<6$",
@@ -9365,7 +9201,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-inequality-8",
-    "topic_id": "g8-linear-fn",
+    "topic_id": "g8-linear-inequalities",
     "difficulty": 4,
     "type": "mcq",
     "question_text": "אם $x>3$, מה אפשר לומר בוודאות על $2x$?",
@@ -9380,7 +9216,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-absval-1",
-    "topic_id": "g8-equations-system",
+    "topic_id": "g8-equations",
     "difficulty": 2,
     "type": "mcq",
     "question_text": "מהו $|-7|$?",
@@ -9395,7 +9231,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-absval-2",
-    "topic_id": "g8-equations-system",
+    "topic_id": "g8-equations",
     "difficulty": 3,
     "type": "mcq",
     "question_text": "מהו $|5|+|-3|$?",
@@ -9410,7 +9246,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-absval-3",
-    "topic_id": "g8-equations-system",
+    "topic_id": "g8-equations",
     "difficulty": 4,
     "type": "mcq",
     "question_text": "פתרו: $|x|=6$",
@@ -9425,7 +9261,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-absval-4",
-    "topic_id": "g8-equations-system",
+    "topic_id": "g8-equations",
     "difficulty": 3,
     "type": "mcq",
     "question_text": "מהו $|-4|\\times|-2|$?",
@@ -9440,7 +9276,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-absval-5",
-    "topic_id": "g8-equations-system",
+    "topic_id": "g8-equations",
     "difficulty": 5,
     "type": "mcq",
     "question_text": "פתרו: $|x-2|=5$",
@@ -9455,7 +9291,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-absval-6",
-    "topic_id": "g8-equations-system",
+    "topic_id": "g8-equations",
     "difficulty": 3,
     "type": "mcq",
     "question_text": "מהו $|3-8|$?",
@@ -9470,7 +9306,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-cylinder-1",
-    "topic_id": "g8-pythagoras",
+    "topic_id": "g8-cylinder-cone",
     "difficulty": 4,
     "type": "mcq",
     "question_text": "מהו נפח גליל שרדיוס בסיסו $3$ ס\"מ וגובהו $10$ ס\"מ? (קחו $\\pi\\approx 3.14$)",
@@ -9485,7 +9321,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-cylinder-2",
-    "topic_id": "g8-pythagoras",
+    "topic_id": "g8-cylinder-cone",
     "difficulty": 3,
     "type": "mcq",
     "question_text": "מה שטח הבסיס של גליל שרדיוסו $5$ ס\"מ? (קחו $\\pi\\approx 3.14$)",
@@ -9500,7 +9336,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-cylinder-3",
-    "topic_id": "g8-pythagoras",
+    "topic_id": "g8-cylinder-cone",
     "difficulty": 2,
     "type": "mcq",
     "question_text": "כמה בסיסים עגולים יש לגליל?",
@@ -9515,7 +9351,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-cylinder-4",
-    "topic_id": "g8-pythagoras",
+    "topic_id": "g8-cylinder-cone",
     "difficulty": 3,
     "type": "mcq",
     "question_text": "מהי צורת הפאה הצדדית (\"העטיפה\") של גליל, כשפורסים אותו?",
@@ -9530,7 +9366,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-cylinder-5",
-    "topic_id": "g8-pythagoras",
+    "topic_id": "g8-cylinder-cone",
     "difficulty": 5,
     "type": "mcq",
     "question_text": "גליל שגובהו $12$ ס\"מ ורדיוס בסיסו $4$ ס\"מ. מה נפחו? (קחו $\\pi\\approx 3.14$)",
@@ -9545,7 +9381,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-cylinder-6",
-    "topic_id": "g8-pythagoras",
+    "topic_id": "g8-cylinder-cone",
     "difficulty": 5,
     "type": "mcq",
     "question_text": "נפח גליל הוא $157$ סמ\"ק, ורדיוס בסיסו $5$ ס\"מ. מה גובהו? (קחו $\\pi\\approx 3.14$)",
@@ -9560,7 +9396,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-cylinder-7",
-    "topic_id": "g8-pythagoras",
+    "topic_id": "g8-cylinder-cone",
     "difficulty": 4,
     "type": "mcq",
     "question_text": "מה היקף בסיס גליל שרדיוסו $7$ ס\"מ? (קחו $\\pi\\approx\\frac{22}{7}$)",
@@ -9575,7 +9411,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-cylinder-8",
-    "topic_id": "g8-pythagoras",
+    "topic_id": "g8-cylinder-cone",
     "difficulty": 4,
     "type": "mcq",
     "question_text": "אורך הפאה הצדדית (העטיפה) של גליל, אחרי פריסה, שווה ל:",
@@ -13684,21 +13520,6 @@ const BASE_QUESTIONS = [
     "explanation": "החישוב: $2\\times 100=200$ ס\"מ."
   },
   {
-    "id": "q-g8-irrational-numbers-gapfill-e1",
-    "topic_id": "g8-irrational-numbers",
-    "difficulty": 1,
-    "type": "mcq",
-    "question_text": "מספר רציונלי הוא מספר שאפשר לכתוב כ:",
-    "options": [
-      "מנה של שני מספרים שלמים",
-      "שורש כלשהו",
-      "מספר עשרוני אינסופי בלבד",
-      "רק מספר שלם"
-    ],
-    "correct_index": 0,
-    "explanation": "מספר רציונלי הוא כל מספר שניתן לכתוב כמנה של שני מספרים שלמים."
-  },
-  {
     "id": "q-g8-irrational-numbers-gapfill-e2",
     "topic_id": "g8-irrational-numbers",
     "difficulty": 1,
@@ -13940,7 +13761,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-stats-prob-gapfill-e2",
-    "topic_id": "g8-stats-prob",
+    "topic_id": "g8-probability",
     "difficulty": 1,
     "type": "mcq",
     "question_text": "בכיס יש $5$ כדורים, כולם אדומים. מה ההסתברות להוציא כדור אדום?",
@@ -13970,7 +13791,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-stats-prob-gapfill-h2",
-    "topic_id": "g8-stats-prob",
+    "topic_id": "g8-probability",
     "difficulty": 4,
     "type": "mcq",
     "question_text": "בהטלת קובייה הוגנת ($1$ עד $6$), מה ההסתברות לקבל מספר זוגי?",
@@ -18305,7 +18126,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-statrf-2",
-    "topic_id": "g8-stats-prob",
+    "topic_id": "g8-frequency",
     "difficulty": 2,
     "type": "mcq",
     "question_text": "בכיתה $30$ תלמידים, $6$ מהם קיבלו ציון $100$. מהי השכיחות היחסית של ציון $100$?",
@@ -18320,7 +18141,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-statrf-3",
-    "topic_id": "g8-stats-prob",
+    "topic_id": "g8-frequency",
     "difficulty": 3,
     "type": "mcq",
     "question_text": "בהטלת קובייה $60$ פעמים, התקבל המספר $6$ בדיוק $12$ פעמים. מהי השכיחות היחסית של התוצאה $6$?",
@@ -18335,7 +18156,7 @@ const BASE_QUESTIONS = [
   },
   {
     "id": "q-g8-statrf-4",
-    "topic_id": "g8-stats-prob",
+    "topic_id": "g8-probability",
     "difficulty": 4,
     "type": "mcq",
     "question_text": "בניסוי שהתבצע פעמים רבות מאוד, השכיחות היחסית של תוצאה מסוימת התייצבה סביב $0.3$. מהי ההערכה הסבירה ביותר להסתברות התיאורטית של אותה תוצאה?",
@@ -20314,7 +20135,7 @@ const BASE_QUESTIONS = [
     "explanation": "לפרבולה $y=x^2$ יש קודקוד (מינימום) ב-$(0,0)$; רק הישר $y=0$ (העובר דרך הקודקוד) נוגע בה בנקודה אחת בדיוק — לכל $k$ אחר יש $0$ או $2$ נקודות חיתוך."
   }
 ]
-export const MIDDLE_SCHOOL_QUESTIONS = [...BASE_QUESTIONS, ...G8_CYLINDER_CONE];
+export const MIDDLE_SCHOOL_QUESTIONS = [...BASE_QUESTIONS, ...G8_CYLINDER_CONE, ...G8_JOURNEY_QUESTIONS];
 
 export function getMiddleSchoolQuestionsForTopic(topicId) {
   return MIDDLE_SCHOOL_QUESTIONS.filter((q) => q.topic_id === topicId);

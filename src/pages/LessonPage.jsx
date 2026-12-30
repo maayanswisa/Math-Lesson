@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { useGame } from '../context/GameContext';
 import { getTopicById, GRADE_LABELS } from '../data/curriculum';
 import { loadLesson } from '../data/lessons';
+import { getStation } from '../data/journey/g8';
 import { XP_CORRECT } from '../lib/gameConfig';
 import { fireBigConfetti, fireConfetti } from '../lib/feedback';
 import { readLessonProgress, writeLessonProgress } from '../lib/lesson';
@@ -16,6 +17,9 @@ import MathRenderer from '../components/ui/MathRenderer';
 export default function LessonPage() {
   const { topicId } = useParams();
   const topic = getTopicById(topicId);
+  /** בכיתה ח' ההסבר פתוח כולו: אפשר לקפוץ לכל חלק בלי לפתור קודם. */
+  const open = Boolean(getStation(topicId));
+  const { hash } = useLocation();
   const { muted, recordAnswer, recordQuizComplete } = useGame();
 
   const [lesson, setLesson] = useState(undefined); // undefined = טוען, null = אין הסבר לנושא
@@ -42,6 +46,13 @@ export default function LessonPage() {
   }, [topicId]);
 
   useEffect(() => () => clearTimeout(scrollTimer.current), []);
+
+  // קישור ישיר לחלק מסוים: /learn/נושא#step-…
+  useEffect(() => {
+    if (!lesson || !hash) return undefined;
+    const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' }), 60);
+    return () => clearTimeout(t);
+  }, [lesson, hash]);
 
   /** גלילה רכה ליעד אחרי שהקונפטי והתגמול הספיקו להופיע (והמקטע החדש כבר ב-DOM). */
   const scrollSoon = useCallback((getEl) => {
@@ -94,6 +105,7 @@ export default function LessonPage() {
   let backHref = '/';
   if (topic?.units != null) backHref = `/grade/${topic.grade}/units/${topic.units}`;
   else if (topic?.track) backHref = `/grade/${topic.grade}/track/${topic.track}`;
+  else if (open) backHref = `/station/${topicId}`;
   else if (topic) backHref = `/grade/${topic.grade}/topics`;
 
   if (lesson === undefined) {
@@ -123,7 +135,7 @@ export default function LessonPage() {
   const { sections } = lesson;
   // המקטע הפתוח האחרון = הראשון שעוד לא נפתר; כל מה שאחריו נעול.
   const firstUnsolved = sections.findIndex((s) => !progress.solved[s.id]);
-  const unlockedCount = firstUnsolved === -1 ? sections.length : firstUnsolved + 1;
+  const unlockedCount = open || firstUnsolved === -1 ? sections.length : firstUnsolved + 1;
   const allDone = firstUnsolved === -1;
   const lockedCount = sections.length - unlockedCount;
   const firstTryCount = sections.filter((s) => progress.solved[s.id]?.firstTry).length;
@@ -133,7 +145,7 @@ export default function LessonPage() {
       <div className="mx-auto w-full max-w-2xl space-y-10" dir="rtl">
         <div>
           <Link to={backHref} className="text-sm text-[var(--color-teal)] hover:underline">
-            ← חזרה לנושאים
+            {open ? `← חזרה ל${topic.title}` : '← חזרה לנושאים'}
           </Link>
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -152,7 +164,7 @@ export default function LessonPage() {
               <MathRenderer inline>{lesson.subtitle}</MathRenderer>
             </p>
             <p className="mt-1 text-xs text-[var(--color-slate)]">
-              {sections.length} שלבים קצרים · כ-10 דקות · גללו למטה כדי להתחיל ↓
+              {sections.length} חלקים קצרים · כ-{Math.max(10, sections.length * 3)} דקות · גללו למטה כדי להתחיל ↓
             </p>
           </motion.div>
         </div>
@@ -198,12 +210,19 @@ export default function LessonPage() {
           )}
         </AnimatePresence>
 
+        {open && !allDone && (
+          <Link to={`/practice/${topicId}/basic`} className="flex min-h-12 items-center justify-center rounded-xl bg-[var(--color-teal)] px-6 font-bold text-white hover:bg-[var(--color-teal-dark)]">
+            לתרגול ←
+          </Link>
+        )}
         <div ref={completeRef} className="scroll-mt-28">
           {allDone && (
             <LessonComplete
               total={sections.length}
               firstTryCount={firstTryCount}
-              quizHref={`/quiz/${lesson.topicId}`}
+              quizHref={open ? `/practice/${lesson.topicId}/basic` : `/quiz/${lesson.topicId}`}
+              showStars={!open}
+              quizLabel={open ? 'עכשיו לתרגול ←' : undefined}
               onRestart={handleRestart}
             />
           )}

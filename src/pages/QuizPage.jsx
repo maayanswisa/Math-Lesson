@@ -8,6 +8,7 @@ import { readJSON, writeJSON } from '../lib/storage.js';
 import { logQuizAttempt } from '../lib/progressLog';
 import { readCustomQuiz } from '../lib/customQuiz.js';
 import { hasLesson } from '../data/lessons';
+import { getStation } from '../data/journey/g8';
 
 const SIZE_KEY = 'math-lesson-quiz-size-v1';
 
@@ -108,7 +109,9 @@ export default function QuizPage() {
   if (isCustom) {
     backHref = '/custom-test';
   } else if (topic) {
-    if (topic.units != null) {
+    if (getStation(topic.id)) {
+      backHref = `/station/${topic.id}`;
+    } else if (topic.units != null) {
       backHref = `/grade/${topic.grade}/units/${topic.units}`;
     } else if (topic.track) {
       backHref = `/grade/${topic.grade}/track/${topic.track}`;

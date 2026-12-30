@@ -7,9 +7,16 @@ import { getWorksheetTopics, hasWorksheet, worksheetsHref } from '../data/worksh
 import { hasCheatSheet } from '../data/cheatsheets';
 import { accentFor } from '../lib/palette';
 import { formulasHref } from '../lib/formulaLinks';
+import JourneyPage from './JourneyPage';
 import PrintSheetsBanner from '../components/ui/PrintSheetsBanner';
 
+/** לכיתה ח' יש דף משלה, לפי חודשים. */
 export default function TopicsPage() {
+  const { grade } = useParams();
+  return Number(grade) === 8 ? <JourneyPage /> : <TopicsList />;
+}
+
+function TopicsList() {
   const { grade, units, track } = useParams();
   const gradeNum = Number(grade);
   const unitsNum = units != null ? Number(units) : null;
