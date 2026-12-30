@@ -53,7 +53,7 @@ export default function Explainer({ id }) {
       </svg>
       <div className="border-t border-black/5 p-4 sm:p-5">
         <div className="min-h-[4.6rem] sm:min-h-[3.6rem]" aria-live="polite">
-          <MathRenderer className="text-lg text-[var(--color-ink)]">{scene.steps[s]}</MathRenderer>
+          <MathRenderer className="text-lg text-[var(--color-ink)] [&_.katex]:whitespace-nowrap">{scene.steps[s]}</MathRenderer>
         </div>
         <div className="mt-3 flex items-center justify-between gap-2">
           <button type="button" onClick={() => go(s - 1)} disabled={s === 0} className={`${btn} bg-white text-[var(--color-ink)] ring-1 ring-black/15`}>
