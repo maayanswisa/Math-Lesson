@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { getTopicById } from '../data/curriculum';
+import { setsFor } from '../data/sets';
 import { accentFor } from '../lib/palette';
 
 function StationLink({ s, accent }) {
@@ -40,6 +41,15 @@ export default function JourneyPage({ track }) {
         </p>
       </div>
 
+      <Link to={`/check/${g}/now`} className="flex items-center gap-4 rounded-2xl bg-[var(--color-teal)] p-4 text-white shadow-sm transition hover:bg-[var(--color-teal-dark)] sm:p-5">
+        <span aria-hidden="true" className="text-3xl">🧭</span>
+        <span className="flex-1">
+          <span className="block text-lg font-bold">לא בטוחים מאיפה להתחיל?</span>
+          <span className="block text-sm text-white/90">בדיקה קצרה על מה שכבר למדתם השנה. בסוף רואים מה יושב טוב ולאיזה נושא כדאי לחזור.</span>
+        </span>
+        <span aria-hidden="true" className="text-xl">←</span>
+      </Link>
+
       <nav aria-label="מעבר לחודש" className="sticky top-0 z-20 -mx-4 overflow-x-auto bg-[var(--color-paper)]/95 px-4 py-2 backdrop-blur-sm">
         <div className="flex w-max gap-2">
           {track.months.map((mo) => (
@@ -63,6 +73,7 @@ export default function JourneyPage({ track }) {
               <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <h2 id={`h-${mo.id}`} className="font-[family-name:var(--font-display)] text-2xl text-[var(--color-ink)]">{mo.name}</h2>
                 {mo.num === now && <span className="rounded-full bg-[var(--color-teal)] px-3 py-1 text-xs font-bold text-white">עכשיו בכיתה</span>}
+                <Link to={`/check/${g}/${mo.id}`} className="ms-auto py-1 text-sm font-semibold text-[var(--color-teal)] underline-offset-4 hover:underline">מוכנים ל{mo.name}? בדיקה קצרה</Link>
               </div>
               {mo.more && (
                 <p className="mb-3 text-sm text-[var(--color-slate)]">
@@ -94,6 +105,26 @@ export default function JourneyPage({ track }) {
             </section>
           );
         })}
+
+        {setsFor(g).length > 0 && (
+          <section aria-labelledby="h-sets">
+            <h2 id="h-sets" className="font-[family-name:var(--font-display)] text-2xl text-[var(--color-ink)]">{g === 8 ? 'מבחנים מסכמים' : 'חידות אתגר'}</h2>
+            <p className="mt-1 text-sm text-[var(--color-slate)]">{g === 8 ? 'שאלות פתוחות עם סעיפים, ובסוף ציון ופתרון מלא.' : 'למי שרוצה לחשוב קצת אחרת. לכל חידה יש רמזים ופתרון.'}</p>
+            <ul className="mt-3 grid gap-2 sm:gap-3 md:grid-cols-2">
+              {setsFor(g).map((s) => (
+                <li key={s.id}>
+                  <Link to={`/set/${s.id}`} className="flex h-full items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:shadow-md">
+                    <span aria-hidden="true" className="text-3xl">{s.emoji}</span>
+                    <span>
+                      <span className="block text-lg font-bold text-[var(--color-ink)]">{s.title}</span>
+                      <span className="block text-sm text-[var(--color-slate)]">{s.about}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section aria-labelledby="h-extra">
           <h2 id="h-extra" className="font-[family-name:var(--font-display)] text-2xl text-[var(--color-ink)]">{track.extraTitle}</h2>

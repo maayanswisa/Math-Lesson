@@ -5,6 +5,8 @@
  * k(kind, difficulty, params, fn) — fn מחזירה { q, a, w, h, s, u }:
  *   q שאלה · a תשובה (מספר או טקסט) · w מסיחים · h רמז · s צעדי פתרון · u יחידה
  */
+import { WHYS } from '../whys.js';
+
 export const m = String.raw;
 
 export const num = (n) => {
@@ -85,6 +87,22 @@ function distractors(a, w, u) {
   return [right, ...out];
 }
 
+/** טקסט תשובה שגויה → מה כנראה קרה. כולל גם מסיחים שלא נכנסו לארבע התשובות (לתרגול בכתיבה). */
+function explainWrong(kind, a, w, u) {
+  const src = WHYS[kind];
+  if (!src) return undefined;
+  const right = withUnit(a, u);
+  const out = {};
+  w.forEach((v, i) => {
+    const s = withUnit(v, u);
+    const why = Array.isArray(src) ? src[i] : src[v];
+    if (s === right || s in out) return;
+    out[s] = why ?? null;
+  });
+  const known = Object.entries(out).filter(([, why]) => why);
+  return known.length ? Object.fromEntries(known) : undefined;
+}
+
 export function topicBuilder(topicId, short) {
   const questions = [];
   const solutions = {};
@@ -93,7 +111,7 @@ export function topicBuilder(topicId, short) {
       const { q, a, w = [], h, s, u } = fn(...(Array.isArray(p) ? p : [p]));
       const id = `q-${topicId.split('-')[0]}j-${short}-${kind}-${i + 1}`;
       const steps = Array.isArray(s) ? s : [s];
-      questions.push({ id, topic_id: topicId, kind: `${short}-${kind}`, difficulty, type: 'mcq', question_text: q, options: distractors(a, w, u), correct_index: 0, explanation: steps.join('\n\n') });
+      questions.push({ id, topic_id: topicId, kind: `${short}-${kind}`, difficulty, type: 'mcq', question_text: q, options: distractors(a, w, u), correct_index: 0, explanation: steps.join('\n\n'), whys: explainWrong(`${short}-${kind}`, a, w, u) });
       solutions[id] = { hints: [h], steps };
     });
   };

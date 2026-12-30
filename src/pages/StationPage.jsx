@@ -9,7 +9,9 @@ import { loadLesson } from '../data/lessons';
 import { getAllQuestionsForTopic } from '../data/questions';
 import { hasCheatSheet } from '../data/cheatsheets';
 import { hasWorksheet } from '../data/worksheets';
-import { LEVELS, workedExamples } from '../lib/practice';
+import { proofsFor } from '../data/proofs';
+import { storiesFor } from '../data/stories';
+import { levelsFor, workedExamples } from '../lib/practice';
 
 function Part({ n, title, sub, children }) {
   return (
@@ -49,6 +51,10 @@ export default function StationPage() {
   const { prev, next } = neighbours(topicId);
   const track = trackOf(topicId);
   const examples = workedExamples(questions);
+  const extras = [
+    storiesFor(topicId).length > 0 && { to: `/story/${topicId}`, emoji: '📖', title: 'שאלות מילוליות, צעד אחר צעד', blurb: 'מה שואלים, מה חשוב, ומה עושים קודם' },
+    proofsFor(topicId).length > 0 && { to: `/proof/${topicId}`, emoji: '🧱', title: 'מוכיחים צעד אחר צעד', blurb: 'בונים הוכחה: טענה ונימוק' },
+  ].filter(Boolean);
   const need = (station.need ?? []).map(getTopicById).filter(Boolean);
 
   return (
@@ -105,9 +111,9 @@ export default function StationPage() {
       )}
 
       <Part n={examples.length > 0 ? 4 : 3} title="תרגול" sub={questions.length ? `${questions.length} שאלות בנושא, 10 בכל פעם. לכל שאלה יש רמז ופתרון מלא.` : ' '}>
-        <div className="grid gap-3 sm:grid-cols-3">
-          {Object.values(LEVELS).map((l) => (
-            <Link key={l.id} to={`/practice/${topicId}/${l.id}`} className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:shadow-md sm:flex-col sm:items-start">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {[...levelsFor(questions).map((l) => ({ ...l, to: `/practice/${topicId}/${l.id}` })), ...extras].map((l) => (
+            <Link key={l.to} to={l.to} className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:shadow-md ">
               <span aria-hidden="true" className="text-3xl">{l.emoji}</span>
               <span>
                 <span className="block font-bold text-[var(--color-ink)]">{l.title}</span>

@@ -4,6 +4,7 @@ import MathRenderer from '../ui/MathRenderer';
 import FractionPizza from './interactive/FractionPizza';
 import NumberLine from './interactive/NumberLine';
 import DragMatch from './interactive/DragMatch';
+import TypedAnswer from './interactive/TypedAnswer';
 import HintPanel from './HintPanel';
 import Scratchpad from './Scratchpad';
 import SciCalculator from './SciCalculator';
@@ -182,8 +183,9 @@ const INTERACTIVE_COMPONENTS = {
   dragMatch: DragMatch,
 };
 
-function QuestionBody({ question, mcqIndex, onMcqSelect, onInteractiveReady, locked }) {
+function QuestionBody({ question, mcqIndex, onMcqSelect, onInteractiveReady, onEnter, locked }) {
   const type = question.type || 'mcq';
+  if (type === 'typed') return <TypedAnswer key={question.id} question={question} onAnswerReady={onInteractiveReady} onEnter={onEnter} />;
   const Interactive = INTERACTIVE_COMPONENTS[type];
   if (Interactive) {
     return (
@@ -211,6 +213,8 @@ export default function QuizCard({
   retryLabel = 'נסו שוב',
   /** ({ score, answers }) => תוכן נוסף מתחת לציון (למשל: מה עושים עכשיו). */
   renderAfter = null,
+  /** בדיקה ולא מבחן: בלי ציון, קונפטי והזמנה — קודם רואים את התוצאות. */
+  gentle = false,
 }) {
   const { muted, recordAnswer, recordQuizComplete } = useGame();
   const [mode, setMode] = useState('normal');
@@ -230,6 +234,8 @@ export default function QuizCard({
   const preSubmitScrollRef = useRef(null);
   const [phase, setPhase] = useState('quiz');
   const [feedback, setFeedback] = useState(null);
+  /** הערך נכון אבל ביקשו צורה אחרת (למשל: לצמצם) — לא טעות, רק ממשיכים. */
+  const [formNote, setFormNote] = useState(null);
   const [shake, setShake] = useState(false);
   const [sessionXp, setSessionXp] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState(SPEED_RUN_SECONDS);
@@ -251,7 +257,10 @@ export default function QuizCard({
     [activeQuestions, currentIndex],
   );
   const hints = useMemo(() => getHintsForQuestion(current), [current]);
-  const onInteractiveReady = useCallback((ans) => setInteractiveAnswer(ans), []);
+  const onInteractiveReady = useCallback((ans) => {
+    setInteractiveAnswer(ans);
+    setFormNote(null);
+  }, []);
 
   useEffect(() => {
     setHintsRevealed(0);
@@ -303,9 +312,10 @@ export default function QuizCard({
     const perfect = correctCount === answeredCount && answeredCount > 0 && reason !== 'timeout';
     const { xpGained } = recordQuizComplete({ perfect });
     setSessionXp((x) => x + xpGained);
-    if (perfect || score >= 80) fireBigConfetti();
-    if (shouldShowStudyMorePopup(wrongCount)) setShowPromo(true);
+    if (!gentle && (perfect || score >= 80)) fireBigConfetti();
+    if (!gentle && shouldShowStudyMorePopup(wrongCount)) setShowPromo(true);
     setPhase('summary');
+    if (gentle) window.scrollTo({ top: 0 });
     onComplete?.({ score, correctCount, total: answeredCount, answers: finalAnswers, timedOut: reason === 'timeout' });
   }
 
@@ -367,6 +377,10 @@ export default function QuizCard({
   function submitAnswer() {
     if (mode === 'speed' && secondsLeft <= 0) return;
     if (!canSubmit() || !current) return;
+    if (interactiveAnswer?.status === 'form') {
+      setFormNote(interactiveAnswer.why);
+      return;
+    }
     preSubmitScrollRef.current = window.scrollY;
     const { isCorrect, selected } = evaluateCurrent();
 
@@ -395,7 +409,8 @@ export default function QuizCard({
       }
     }
 
-    setFeedback({ isCorrect, explanation: current.explanation, xpGained, question: current, selectedIndex: typeof selected === 'number' ? selected : null });
+    const why = isCorrect ? null : interactiveAnswer?.why ?? current.whys?.[current.options?.[selected]] ?? null;
+    setFeedback({ isCorrect, why, explanation: current.explanation, xpGained, question: current, typed: current.type === 'typed' ? String(selected) : null, selectedIndex: typeof selected === 'number' ? selected : null });
     setPhase('feedback');
   }
 
@@ -502,9 +517,10 @@ export default function QuizCard({
             <p className="mt-3 text-lg font-semibold text-[var(--color-coral-dark)]">הזמן הסתיים</p>
           )}
           <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-[var(--color-ink)]">
-            הציון שלך: {summary.score}
+            {gentle ? `${summary.correctCount} מתוך ${summary.answeredCount}` : `הציון שלך: ${summary.score}`}
           </h2>
-          <p className="mt-3 text-[var(--color-slate)]">
+          {gentle && renderAfter && <div className="mt-5">{renderAfter({ score: summary.score, answers })}</div>}
+          <p className={`mt-3 text-[var(--color-slate)] ${gentle ? 'hidden' : ''}`}>
             עניתם נכון על {summary.correctCount} מתוך {summary.answeredCount} שאלות
             {timedOut ? ' (עד שנגמר הזמן)' : ''}
           </p>
@@ -515,7 +531,7 @@ export default function QuizCard({
           <button type="button" onClick={restart} className="mt-8 rounded-xl bg-[var(--color-teal)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-teal-dark)]">
             {retryLabel}
           </button>
-          {renderAfter && <div className="mt-5">{renderAfter({ score: summary.score, answers })}</div>}
+          {!gentle && renderAfter && <div className="mt-5">{renderAfter({ score: summary.score, answers })}</div>}
         </section>
         <section className="space-y-4">
           <h3 className="px-1 text-lg font-semibold text-[var(--color-ink)]">פירוט תשובות</h3>
@@ -549,6 +565,12 @@ export default function QuizCard({
                     })}
                   </ul>
                 ) : null}
+                {q.type === 'typed' && (
+                  <div className="mt-4 space-y-1 text-[var(--color-ink)]">
+                    {wrong && <p>כתבת: <MathRenderer inline>{String(userAnswer.selectedValue)}</MathRenderer></p>}
+                    <p className="font-semibold text-[var(--color-success)]">התשובה: <MathRenderer inline>{q.options[q.correct_index]}</MathRenderer></p>
+                  </div>
+                )}
                 <div className="mt-5 border-t border-black/5 pt-4">
                   <p className="mb-2 text-sm font-semibold text-[var(--color-teal)]">פתרון מפורט</p>
                   <StepList steps={solutionSteps(q)} />
@@ -618,7 +640,15 @@ export default function QuizCard({
                         <SolutionToggle key={feedback?.question?.id} question={feedback.question} />
                       </div>
                     ) : (
-                      <SolutionSteps key={feedback?.question?.id} question={feedback.question} selectedIndex={feedback.selectedIndex} />
+                      <>
+                        {feedback?.why && (
+                          <div className="rounded-xl bg-[var(--color-sunshine)]/15 px-4 py-3 ring-1 ring-[var(--color-sunshine)]/40">
+                            <p className="text-sm font-bold text-[var(--color-sunshine-dark)]">מה כנראה קרה כאן?</p>
+                            <MathRenderer className="text-[var(--color-ink)]">{feedback.why}</MathRenderer>
+                          </div>
+                        )}
+                        <SolutionSteps key={feedback?.question?.id} question={feedback.question} selectedIndex={feedback.selectedIndex} typed={feedback.typed} />
+                      </>
                     )}
                   </>
                 )}
@@ -630,7 +660,8 @@ export default function QuizCard({
               </div>
             ) : (
               <>
-                <QuestionBody question={current} mcqIndex={mcqIndex} onMcqSelect={setMcqIndex} onInteractiveReady={onInteractiveReady} locked={false} />
+                <QuestionBody question={current} mcqIndex={mcqIndex} onMcqSelect={setMcqIndex} onInteractiveReady={onInteractiveReady} onEnter={submitAnswer} locked={false} />
+                {formNote && <p role="alert" className="mt-2 rounded-xl bg-[var(--color-sunshine)]/15 px-4 py-3 font-semibold text-[var(--color-ink)]">{formNote}</p>}
                 <HintPanel
                   hints={hints}
                   revealed={hintsRevealed}

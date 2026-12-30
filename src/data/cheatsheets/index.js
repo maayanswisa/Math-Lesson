@@ -4,7 +4,38 @@
  */
 const more8 = (id) => import('./g8-more.js').then((x) => ({ default: x.SHEETS[id] }));
 
+const sheets5 = (id) => import('./g5-sheets.js').then((x) => ({ default: x.SHEETS[id] }));
+
 const LOADERS = {
+  // כיתה ה'
+  'g5-numbers-million': () => sheets5('g5-numbers-million'),
+  'g5-mul-div-adv': () => sheets5('g5-mul-div-adv'),
+  'g5-fractions-models': () => sheets5('g5-fractions-models'),
+  'g5-fractions-meaning': () => sheets5('g5-fractions-meaning'),
+  'g5-angles-polygons': () => sheets5('g5-angles-polygons'),
+  'g5-fractions-compare': () => sheets5('g5-fractions-compare'),
+  'g5-primes': () => sheets5('g5-primes'),
+  'g5-word-problems': () => sheets5('g5-word-problems'),
+  'g5-fractions-reduce-expand': () => sheets5('g5-fractions-reduce-expand'),
+  'g5-fractions-add-sub': () => sheets5('g5-fractions-add-sub'),
+  'g5-quadrilaterals': () => sheets5('g5-quadrilaterals'),
+  'g5-fractions-mul-whole': () => sheets5('g5-fractions-mul-whole'),
+  'g5-long-division': () => sheets5('g5-long-division'),
+  'g5-decimals-intro': () => sheets5('g5-decimals-intro'),
+  'g5-triangle-height': () => sheets5('g5-triangle-height'),
+  'g5-parallelogram-height': () => sheets5('g5-parallelogram-height'),
+  'g5-data-frequency': () => sheets5('g5-data-frequency'),
+  'g5-median-average': () => sheets5('g5-median-average'),
+  'g5-geometry': () => sheets5('g5-geometry'),
+  'g5-parallelogram-area': () => sheets5('g5-parallelogram-area'),
+  'g5-triangle-area': () => sheets5('g5-triangle-area'),
+  'g5-decimals-ops': () => sheets5('g5-decimals-ops'),
+  'g5-patterns': () => sheets5('g5-patterns'),
+  'g5-tessellations': () => sheets5('g5-tessellations'),
+  'g5-percent-intro': () => sheets5('g5-percent-intro'),
+  'g5-solids': () => sheets5('g5-solids'),
+  'g5-trapezoid': () => sheets5('g5-trapezoid'),
+  'g5-roman-numerals': () => sheets5('g5-roman-numerals'),
   // כיתה ח' — אלגברה
   'g8-parallel-angles': () => more8('g8-parallel-angles'),
   'g8-frequency': () => more8('g8-frequency'),

@@ -30,6 +30,7 @@ describe('cheat sheets', () => {
   });
 
   it.each([
+    [5, null],
     [8, null],
     [9, null],
     [11, 4],

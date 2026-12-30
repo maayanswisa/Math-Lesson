@@ -12,6 +12,10 @@ const TopicsPage = lazy(() => import('./pages/TopicsPage'));
 const QuizPage = lazy(() => import('./pages/QuizPage'));
 const StationPage = lazy(() => import('./pages/StationPage'));
 const PracticePage = lazy(() => import('./pages/PracticePage'));
+const CheckPage = lazy(() => import('./pages/CheckPage'));
+const SetPage = lazy(() => import('./pages/SetPage'));
+const StoryPage = lazy(() => import('./pages/StoryPage'));
+const ProofPage = lazy(() => import('./pages/ProofPage'));
 const LessonPage = lazy(() => import('./pages/LessonPage'));
 const WorksheetsPage = lazy(() => import('./pages/WorksheetsPage'));
 const WorksheetPage = lazy(() => import('./pages/WorksheetPage'));
@@ -123,6 +127,10 @@ export default function App() {
                 <Route path="/practice/:topicId/:level" element={<PracticePage />} />
                 <Route path="/review/:month" element={<PracticePage />} />
                 <Route path="/review/:grade/:month" element={<PracticePage />} />
+                <Route path="/check/:grade/:month" element={<CheckPage />} />
+                <Route path="/set/:setId" element={<SetPage />} />
+                <Route path="/story/:topicId" element={<StoryPage />} />
+                <Route path="/proof/:topicId" element={<ProofPage />} />
                 <Route path="/learn/:topicId" element={<LessonPage />} />
                 <Route path="/grade/:grade/worksheets" element={<WorksheetsPage />} />
                 <Route path="/grade/:grade/units/:units/worksheets" element={<WorksheetsPage />} />

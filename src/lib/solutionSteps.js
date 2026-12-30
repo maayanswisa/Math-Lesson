@@ -131,6 +131,6 @@ export function solutionSteps(question) {
 
 /** הטקסט של התשובה הנכונה (לשאלות אמריקאיות), או null. */
 export function correctAnswerText(question) {
-  if (!question || (question.type && question.type !== 'mcq') || !Array.isArray(question.options)) return null;
+  if (!question || (question.type && question.type !== 'mcq' && question.type !== 'typed') || !Array.isArray(question.options)) return null;
   return question.options[question.correct_index] ?? null;
 }

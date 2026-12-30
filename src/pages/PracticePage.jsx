@@ -4,7 +4,7 @@ import QuizCard from '../components/quiz/QuizCard';
 import { getTopicById } from '../data/curriculum';
 import { getStation, getTrack, neighbours, trackOf } from '../data/journey';
 import { getAllQuestionsForTopic } from '../data/questions';
-import { buildReview, LEVELS, levelPool, pickVaried } from '../lib/practice';
+import { buildReview, LEVELS, levelPool, levelsFor, pickVaried } from '../lib/practice';
 import { logQuizAttempt } from '../lib/progressLog';
 import { seenMap } from '../lib/seenQuestions';
 
@@ -15,6 +15,7 @@ export default function PracticePage() {
   const [draw, setDraw] = useState(0);
   const [questions, setQuestions] = useState(null);
   const [failed, setFailed] = useState(false);
+  const [levels, setLevels] = useState([]);
 
   const mo = track?.months.find((x) => x.id === month && x.stations.length);
   const topic = topicId ? getTopicById(topicId) : null;
@@ -27,7 +28,10 @@ export default function PracticePage() {
     setFailed(false);
     const job = month
       ? buildReview(mo ? mo.stations.map((s) => s.id) : track.stations.filter((s) => s.month).map((s) => s.id), mo ? 12 : 20, seenMap())
-      : getAllQuestionsForTopic(topicId).then((all) => pickVaried(levelPool(all, level), 10, seenMap()));
+      : getAllQuestionsForTopic(topicId).then((all) => {
+        if (!off) setLevels(levelsFor(all));
+        return pickVaried(levelPool(all, level), 10, seenMap());
+      });
     job.then((q) => !off && setQuestions(q)).catch(() => !off && setFailed(true));
     return () => {
       off = true;
@@ -63,7 +67,7 @@ export default function PracticePage() {
         </div>
       );
     }
-    const up = { basic: 'advanced', advanced: 'mix' }[level];
+    const up = { basic: 'advanced', advanced: levels.some((l) => l.id === 'write') ? 'write' : 'mix' }[level];
     return up ? (
       <Link to={`/practice/${topicId}/${up}`} className={`${link} mx-auto w-fit bg-white ring-1 ring-black/15`}>להמשיך ל{LEVELS[up].title} ←</Link>
     ) : next ? (
@@ -78,7 +82,7 @@ export default function PracticePage() {
         <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl text-[var(--color-ink)]">{title}</h1>
         {!month && (
           <div className="mt-3 flex flex-wrap gap-2">
-            {Object.values(LEVELS).map((l) => (
+            {levels.map((l) => (
               <Link key={l.id} to={`/practice/${topicId}/${l.id}`} replace aria-current={l.id === level ? 'page' : undefined} className={`flex min-h-10 items-center rounded-full px-4 text-sm font-bold ${l.id === level ? 'bg-[var(--color-teal)] text-white' : 'bg-white text-[var(--color-ink)] ring-1 ring-black/10'}`}>
                 {l.title}
               </Link>

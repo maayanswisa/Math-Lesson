@@ -31,7 +31,7 @@ describe.each(Object.values(TRACKS))('מסלול $name', (track) => {
     expect(hasLesson(id)).toBe(true);
     const { sections } = await loadLesson(id);
     expect(new Set(sections.map((s) => s.id)).size).toBe(sections.length);
-    if (track.grade === 8) expect(hasCheatSheet(id)).toBe(true);
+    expect(hasCheatSheet(id)).toBe(true);
     const all = await getAllQuestionsForTopic(id);
     expect(all.length).toBeGreaterThanOrEqual(15);
     for (const level of ['basic', 'advanced', 'mix']) {

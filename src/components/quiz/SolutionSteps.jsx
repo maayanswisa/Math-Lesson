@@ -24,10 +24,10 @@ export function StepList({ steps, className = '' }) {
  * אחרי תשובה שגויה: מה בחרת מול מה נכון, ואז "איך פותרים?" — שלב אחר שלב,
  * עם התשובה הנכונה בסוף וקישור להסבר המלא של הנושא.
  */
-export default function SolutionSteps({ question, selectedIndex, showAnswers = true }) {
+export default function SolutionSteps({ question, selectedIndex, typed = null, showAnswers = true }) {
   const steps = solutionSteps(question);
   const correct = correctAnswerText(question);
-  const chosen = typeof selectedIndex === 'number' && Array.isArray(question.options) ? question.options[selectedIndex] : null;
+  const chosen = typeof selectedIndex === 'number' && Array.isArray(question.options) ? question.options[selectedIndex] : typed;
   const [shown, setShown] = useState(1);
   const done = shown >= steps.length;
 
