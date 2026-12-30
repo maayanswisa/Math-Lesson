@@ -9,7 +9,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ErrorBoundary>
       <App />
-      <Analytics />
+      {!import.meta.env.VITE_PREVIEW && <Analytics />}
     </ErrorBoundary>
   </StrictMode>
 );

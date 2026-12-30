@@ -2,8 +2,20 @@
  * דפי עזר מסכמים לפי נושא (מזהה הנושא בתוכנית הלימודים).
  * התוכן נטען רק כשנכנסים לדף.
  */
+const more8 = (id) => import('./g8-more.js').then((x) => ({ default: x.SHEETS[id] }));
+
 const LOADERS = {
   // כיתה ח' — אלגברה
+  'g8-parallel-angles': () => more8('g8-parallel-angles'),
+  'g8-frequency': () => more8('g8-frequency'),
+  'g8-transformations': () => more8('g8-transformations'),
+  'g8-functions-intro': () => more8('g8-functions-intro'),
+  'g8-rate-of-change': () => more8('g8-rate-of-change'),
+  'g8-equations': () => more8('g8-equations'),
+  'g8-data-models': () => more8('g8-data-models'),
+  'g8-triangle-sides': () => more8('g8-triangle-sides'),
+  'g8-probability': () => more8('g8-probability'),
+  'g8-system-word-problems': () => more8('g8-system-word-problems'),
   'g8-linear-fn': () => import('./g8-linear-fn.js'),
   'g8-linear-eq-of-line': () => import('./g8-linear-eq-of-line.js'),
   'g8-linear-inequalities': () => import('./g8-linear-inequalities.js'),

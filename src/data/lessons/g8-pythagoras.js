@@ -5,8 +5,8 @@ export default {
   topicId: 'g8-pythagoras',
   grade: 8,
   emoji: '📐',
-  title: 'משפט פיתגורס וגליל',
-  subtitle: 'הקשר בין צלעות המשולש ישר-הזווית, ונפח ושטח של גליל',
+  title: 'משפט פיתגורס',
+  subtitle: 'הקשר בין צלעות המשולש ישר-הזווית, ואיך מוצאים צלע חסרה',
   sections: [
     {
       id: 'names',
@@ -86,47 +86,6 @@ export default {
         answer: 8,
         hint: m`$b^2=10^2-6^2=100-36$`,
         explain: m`$b^2=64$, ולכן $b=8$.`,
-      },
-    },
-    {
-      id: 'cylinder',
-      emoji: '🥫',
-      title: 'גליל',
-      blocks: [
-        {
-          type: 'text',
-          md: m`**גליל** (כמו קופסת שימורים) = שני עיגולים זהים + "עטיפה" מלבנית.`,
-        },
-        {
-          type: 'card',
-          tone: 'key',
-          title: 'נוסחאות',
-          md: m`**נפח** = שטח הבסיס × גובה $=\pi r^2\cdot h$
-
-**שטח פנים** = שני בסיסים + עטיפה $=2\pi r^2+2\pi r h$`,
-        },
-        {
-          type: 'card',
-          tone: 'why',
-          title: 'למה העטיפה היא $2\\pi r h$?',
-          md: m`פורשים אותה — מקבלים **מלבן**. הרוחב שלו = היקף העיגול ($2\pi r$), והגובה $h$.`,
-        },
-        {
-          type: 'steps',
-          title: m`נפח גליל עם $r=3$, $h=10$`,
-          steps: [
-            { math: m`\pi\cdot3^2\cdot10`, note: 'מציבים.' },
-            { math: m`=${c(VIOLET, '90\\pi')}\approx${c(GREEN, '282.6')}`, note: m`עם $\pi\approx3.14$.` },
-          ],
-        },
-      ],
-      challenge: {
-        type: 'choice',
-        prompt: m`מה נפח גליל עם רדיוס $2$ וגובה $5$?`,
-        options: [m`$10\pi$`, m`$20\pi$`, m`$40\pi$`, m`$100\pi$`],
-        answer: 1,
-        hint: m`$\pi r^2h=\pi\cdot2^2\cdot5$`,
-        explain: m`$\pi\cdot4\cdot5=20\pi$`,
       },
     },
   ],

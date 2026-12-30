@@ -6,7 +6,7 @@ export default {
   grade: 8,
   emoji: '💯',
   title: 'אחוזים',
-  subtitle: 'מה זה אחוז, איך מחשבים חלק, והנחות ותוספות בחישוב אחד',
+  subtitle: 'מה זה אחוז, איך מחשבים חלק, הנחות ותוספות, ואיך מוצאים את השלם',
   sections: [
     {
       id: 'what',
@@ -118,7 +118,7 @@ $100\cdot1.2=120$, ואז $120\cdot0.8=96$. ההנחה מחושבת מהמחיר
     {
       id: 'find-percent',
       emoji: '🏆',
-      title: 'שלב הבוס: כמה אחוז זה?',
+      title: 'כמה אחוז זה?',
       blocks: [
         {
           type: 'text',
@@ -141,6 +141,44 @@ $100\cdot1.2=120$, ואז $120\cdot0.8=96$. ההנחה מחושבת מהמחיר
         answer: 90,
         hint: m`$\frac{45}{50}$, ואז כפול 100.`,
         explain: m`$\frac{45}{50}=0.9=90\%$`,
+      },
+    },
+    {
+      id: 'find-whole',
+      emoji: '🔲',
+      title: 'מוצאים את השלם: ריבוע האחוזים',
+      blocks: [
+        {
+          type: 'text',
+          md: m`יודעים את **החלק** ואת **האחוז**, ומחפשים את **השלם**. מסדרים את הנתונים בריבוע: בעמודה אחת כמויות, ובשנייה אחוזים.
+
+$18$ תלמידים הם $30\%$ מהשכבה. כמה תלמידים בשכבה?
+
+<div class='diagram-box'><table dir='rtl' style='border-collapse:collapse;text-align:center;margin:auto'><tr><td style='padding:6px 16px'></td><td style='padding:6px 16px'><b>כמות</b></td><td style='padding:6px 16px'><b>אחוזים</b></td></tr><tr><td style='padding:6px 16px'><b>חלק</b></td><td style='padding:6px 16px;border:2px solid #0d6e6e'>18</td><td style='padding:6px 16px;border:2px solid #0d6e6e'>30</td></tr><tr><td style='padding:6px 16px'><b>שלם</b></td><td style='padding:6px 16px;border:2px solid #0d6e6e;color:#7c4dcc'><b>x</b></td><td style='padding:6px 16px;border:2px solid #0d6e6e'>100</td></tr></table></div>`,
+        },
+        {
+          type: 'steps',
+          title: 'כופלים בהצלבה',
+          steps: [
+            { math: m`x\cdot30=18\cdot100`, note: 'האלכסונים בריבוע שווים.' },
+            { math: m`x=\frac{1800}{30}`, note: 'מחלקים ב-30.' },
+            { math: m`x=${c(GREEN, '60')}`, note: '60 תלמידים בשכבה.' },
+          ],
+        },
+        {
+          type: 'card',
+          tone: 'tip',
+          title: 'ריבוע אחד לכל השאלות',
+          md: m`אותו ריבוע פותר את כל סוגי השאלות: חסר חלק, חסר אחוז או חסר שלם. ממלאים שלושה מספרים, והרביעי הוא $x$. **ה-$100$ תמיד ליד השלם.**`,
+        },
+      ],
+      challenge: {
+        type: 'number',
+        label: '',
+        prompt: m`$40\%$ ממספר הם $26$. מה המספר?`,
+        answer: 65,
+        hint: m`$x\cdot40=26\cdot100$`,
+        explain: m`$x=\frac{2600}{40}=65$`,
       },
     },
   ],

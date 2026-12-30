@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { GRADE_LABELS } from '../data/curriculum';
+import { getStation } from '../data/journey/g8';
 import { hasLesson } from '../data/lessons';
 import { searchTopics, topicPlace } from '../lib/search';
 import { accentFor } from '../lib/palette';
@@ -115,11 +116,11 @@ export default function SearchPage() {
                       </Link>
                     )}
                     <Link
-                      to={`/quiz/${t.id}`}
+                      to={getStation(t.id) ? `/station/${t.id}` : `/quiz/${t.id}`}
                       className="inline-flex items-center rounded-full px-3 py-1 text-sm font-bold transition after:absolute after:inset-0 group-hover:brightness-95"
                       style={{ color: accent.text, backgroundColor: accent.bg }}
                     >
-                      התחל מבחן
+                      {getStation(t.id) ? 'לדף הנושא' : 'התחל מבחן'}
                     </Link>
                   </div>
                 </div>

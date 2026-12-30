@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react';
-import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Link, MemoryRouter, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 import { GameProvider } from './context/GameContext';
 import GameHUD from './components/ui/GameHUD';
 
@@ -10,6 +10,8 @@ const HomePage = lazy(() => import('./pages/HomePage'));
 const UnitsPage = lazy(() => import('./pages/UnitsPage'));
 const TopicsPage = lazy(() => import('./pages/TopicsPage'));
 const QuizPage = lazy(() => import('./pages/QuizPage'));
+const StationPage = lazy(() => import('./pages/StationPage'));
+const PracticePage = lazy(() => import('./pages/PracticePage'));
 const LessonPage = lazy(() => import('./pages/LessonPage'));
 const WorksheetsPage = lazy(() => import('./pages/WorksheetsPage'));
 const WorksheetPage = lazy(() => import('./pages/WorksheetPage'));
@@ -22,6 +24,20 @@ const CalculatorTipsPage = lazy(() => import('./pages/CalculatorTipsPage'));
 const CheatSheetPage = lazy(() => import('./pages/CheatSheetPage'));
 const FunctionExplorerPage = lazy(() => import('./pages/FunctionExplorerPage'));
 
+/** בגרסת ניסיון (VITE_PREVIEW) האתר לא יושב בשורש של כתובת, ולכן הניווט נשמר בזיכרון ומתחיל בכיתה ח'. */
+const PREVIEW = Boolean(import.meta.env.VITE_PREVIEW);
+const Router = PREVIEW ? MemoryRouter : BrowserRouter;
+
+/** דף חדש נפתח מלמעלה; בחזרה אחורה הדפדפן שומר את המקום. */
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  const type = useNavigationType();
+  useEffect(() => {
+    if (type !== 'POP' && !hash) window.scrollTo(0, 0);
+  }, [pathname, hash, type]);
+  return null;
+}
+
 function PageLoading() {
   return (
     <div className="rounded-2xl bg-white/80 p-8 text-center text-[var(--color-slate)] shadow-sm ring-1 ring-black/5">
@@ -33,7 +49,8 @@ function PageLoading() {
 export default function App() {
   return (
     <GameProvider>
-      <BrowserRouter>
+      <Router {...(PREVIEW ? { initialEntries: ['/grade/8/topics'] } : {})}>
+        <ScrollToTop />
         <div className="flex min-h-screen flex-col">
           <header
             className="bg-white/60 backdrop-blur-sm print:hidden"
@@ -102,6 +119,9 @@ export default function App() {
                 <Route path="/grade/:grade/track/:track" element={<TopicsPage />} />
                 <Route path="/grade/:grade/units/:units" element={<TopicsPage />} />
                 <Route path="/quiz/:topicId" element={<QuizPage />} />
+                <Route path="/station/:topicId" element={<StationPage />} />
+                <Route path="/practice/:topicId/:level" element={<PracticePage />} />
+                <Route path="/review/:month" element={<PracticePage />} />
                 <Route path="/learn/:topicId" element={<LessonPage />} />
                 <Route path="/grade/:grade/worksheets" element={<WorksheetsPage />} />
                 <Route path="/grade/:grade/units/:units/worksheets" element={<WorksheetsPage />} />
@@ -115,7 +135,7 @@ export default function App() {
             </Suspense>
           </main>
         </div>
-      </BrowserRouter>
+      </Router>
     </GameProvider>
   );
 }

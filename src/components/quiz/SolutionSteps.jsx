@@ -104,7 +104,7 @@ export default function SolutionSteps({ question, selectedIndex, showAnswers = t
       {question.topic_id && hasLesson(question.topic_id) && (
         <a
           href={`/learn/${question.topic_id}`}
-          target="_blank"
+          target={import.meta.env.VITE_PREVIEW ? undefined : '_blank'}
           rel="noopener"
           className="inline-flex items-center gap-1 text-sm font-bold text-[var(--color-sunshine-dark)] hover:underline"
         >
