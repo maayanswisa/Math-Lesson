@@ -1,4 +1,5 @@
 import { m } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 const CUT_SVG = `<div class='diagram-box'><svg viewBox='0 0 300 100' width='300' xmlns='http://www.w3.org/2000/svg' style='direction:ltr'><polygon points='10,85 110,85 140,15 40,15' fill='rgba(13,110,110,0.12)' stroke='#0d6e6e' stroke-width='2.5'/><polygon points='10,85 40,85 40,15' fill='rgba(196,92,72,0.3)' stroke='#c45c48' stroke-width='1.5'/><text x='155' y='55' font-size='22' fill='#4a5d73'>→</text><rect x='190' y='15' width='100' height='70' fill='rgba(13,110,110,0.12)' stroke='#0d6e6e' stroke-width='2.5'/><polygon points='260,85 290,85 290,15' fill='rgba(196,92,72,0.3)' stroke='#c45c48' stroke-width='1.5'/></svg></div>`;
 
@@ -72,7 +73,7 @@ ${CUT_SVG}`,
     {
       id: 'two-ways',
       emoji: '🏆',
-      title: 'שלב הבוס: שתי דרכים',
+      title: 'שתי דרכים',
       blocks: [
         {
           type: 'text',
@@ -90,5 +91,6 @@ ${CUT_SVG}`,
         explain: '60 ÷ 10 = 6.',
       },
     },
+    ...G5_EXTRA['g5-parallelogram-area'],
   ],
 };

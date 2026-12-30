@@ -1,4 +1,5 @@
 import { c, GREEN, m, VIOLET } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 export default {
   id: 'g5-trapezoid',
@@ -76,7 +77,7 @@ export default {
     {
       id: 'special',
       emoji: '🏆',
-      title: 'שלב הבוס: טרפזים מיוחדים',
+      title: 'טרפזים מיוחדים',
       blocks: [
         {
           type: 'card',
@@ -101,5 +102,6 @@ export default {
         explain: m`$\frac{(9+5)\times6}{2}=\frac{84}{2}=42$`,
       },
     },
+    ...G5_EXTRA['g5-trapezoid'],
   ],
 };

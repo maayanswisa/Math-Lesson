@@ -118,7 +118,7 @@ ${BAR_CHART}`,
     {
       id: 'read',
       emoji: '🏆',
-      title: 'שלב הבוס: קוראים גרף',
+      title: 'קוראים גרף',
       blocks: [
         {
           type: 'text',

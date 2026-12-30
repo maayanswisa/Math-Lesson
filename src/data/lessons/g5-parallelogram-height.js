@@ -69,7 +69,7 @@ ${TWO_HEIGHTS}`,
     {
       id: 'rectangle',
       emoji: '🏆',
-      title: 'שלב הבוס: מתי הצלע היא הגובה?',
+      title: 'מתי הצלע היא הגובה?',
       blocks: [
         {
           type: 'text',

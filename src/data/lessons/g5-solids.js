@@ -69,7 +69,7 @@ export default {
     {
       id: 'net',
       emoji: '🏆',
-      title: 'שלב הבוס: פריסה',
+      title: 'פריסה',
       blocks: [
         {
           type: 'text',

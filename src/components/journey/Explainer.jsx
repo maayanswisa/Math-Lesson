@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import MathRenderer from '../ui/MathRenderer';
-import { SCENES } from './scenes';
+import { SCENES } from './index.js';
 
 const STEP_MS = 5200;
 

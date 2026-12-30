@@ -70,7 +70,7 @@ ${SYMBOLS_TABLE}`,
     {
       id: 'convert',
       emoji: '🔄',
-      title: 'שלב הבוס: מתרגמים מספרים',
+      title: 'מתרגמים מספרים',
       blocks: [
         {
           type: 'text',

@@ -1,4 +1,5 @@
 import { m } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 export default {
   id: 'g5-decimals-intro',
@@ -76,7 +77,7 @@ export default {
     {
       id: 'compare',
       emoji: '⚖️',
-      title: 'שלב הבוס: מי גדול יותר?',
+      title: 'מי גדול יותר?',
       blocks: [
         {
           type: 'card',
@@ -100,5 +101,6 @@ export default {
         explain: '0.800 הוא הגדול ביותר.',
       },
     },
+    ...G5_EXTRA['g5-decimals-intro'],
   ],
 };

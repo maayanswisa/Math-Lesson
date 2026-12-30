@@ -112,7 +112,7 @@ export default {
     {
       id: 'boss',
       emoji: '🏆',
-      title: 'שלב הבוס: שברים בבעיה',
+      title: 'שברים בבעיה',
       blocks: [
         {
           type: 'steps',

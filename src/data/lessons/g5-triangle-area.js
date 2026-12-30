@@ -1,4 +1,5 @@
 import { c, GREEN, m } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 const HALF_RECT = `<div class='diagram-box'><svg viewBox='0 0 220 120' width='220' xmlns='http://www.w3.org/2000/svg' style='direction:ltr'><rect x='20' y='20' width='180' height='80' fill='none' stroke='#4a5d73' stroke-width='2' stroke-dasharray='6 4'/><polygon points='20,100 200,100 90,20' fill='rgba(13,110,110,0.25)' stroke='#0d6e6e' stroke-width='2.5'/><polygon points='20,100 90,20 20,20' fill='rgba(196,92,72,0.15)'/><polygon points='200,100 90,20 200,20' fill='rgba(196,92,72,0.15)'/><line x1='90' y1='20' x2='90' y2='100' stroke='#c45c48' stroke-width='2' stroke-dasharray='4'/></svg></div>`;
 
@@ -79,7 +80,7 @@ ${HALF_RECT}`,
     {
       id: 'perimeter',
       emoji: '🏆',
-      title: 'שלב הבוס: היקף',
+      title: 'היקף',
       blocks: [
         {
           type: 'card',
@@ -111,5 +112,6 @@ ${HALF_RECT}`,
         explain: '6+6+6 = 18 ס"מ.',
       },
     },
+    ...G5_EXTRA['g5-triangle-area'],
   ],
 };

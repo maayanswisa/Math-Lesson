@@ -1,4 +1,5 @@
 import { c, GREEN, m, VIOLET } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 export default {
   id: 'g5-fractions-add-sub',
@@ -66,7 +67,7 @@ $\frac38+\frac28=\frac58$ (3 שמיניות ועוד 2 שמיניות = 5 שמי
     {
       id: 'mixed',
       emoji: '🏆',
-      title: 'שלב הבוס: מספרים מעורבים',
+      title: 'מספרים מעורבים',
       blocks: [
         {
           type: 'text',
@@ -93,5 +94,6 @@ $2\frac14+1\frac24=3\frac34$`,
         explain: m`$4+2=6$, ו-$\frac15+\frac35=\frac45$: $6\frac45$.`,
       },
     },
+    ...G5_EXTRA['g5-fractions-add-sub'],
   ],
 };

@@ -133,7 +133,7 @@ ${FROM_TRIANGLES_SVG}`,
     {
       id: 'boss',
       emoji: '🏆',
-      title: 'שלב הבוס: מי אני?',
+      title: 'מי אני?',
       blocks: [
         {
           type: 'text',

@@ -1,4 +1,5 @@
 import { m } from './tex.js';
+import { G5_EXTRA } from './g5Extra.js';
 
 export default {
   id: 'g5-tessellations',
@@ -63,7 +64,7 @@ export default {
     {
       id: 'why',
       emoji: '🏆',
-      title: 'שלב הבוס: למה רק שלושה?',
+      title: 'למה רק שלושה?',
       blocks: [
         {
           type: 'card',
@@ -91,5 +92,6 @@ export default {
         explain: '3×120° = 360°.',
       },
     },
+    ...G5_EXTRA['g5-tessellations'],
   ],
 };

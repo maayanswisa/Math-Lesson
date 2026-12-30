@@ -8,12 +8,13 @@ import { hasCheatSheet } from '../data/cheatsheets';
 import { accentFor } from '../lib/palette';
 import { formulasHref } from '../lib/formulaLinks';
 import JourneyPage from './JourneyPage';
+import { getTrack } from '../data/journey';
 import PrintSheetsBanner from '../components/ui/PrintSheetsBanner';
 
-/** לכיתה ח' יש דף משלה, לפי חודשים. */
+/** לכיתות שיש להן מסלול יש דף משלהן, לפי חודשים. */
 export default function TopicsPage() {
   const { grade } = useParams();
-  return Number(grade) === 8 ? <JourneyPage /> : <TopicsList />;
+  return getTrack(grade) ? <JourneyPage key={grade} track={getTrack(grade)} /> : <TopicsList />;
 }
 
 function TopicsList() {
